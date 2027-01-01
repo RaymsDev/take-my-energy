@@ -69,6 +69,21 @@ describe('SeoService', () => {
     expect(service3.offers[0].price).toBe(60);
   });
 
+  it('shares a page with its own photo, or the default one', () => {
+    const image = 'meta[property="og:image"]';
+
+    service.setPage('about');
+    expect(attribute(image)).toBe(
+      'https://cinqdecoeur.fr/assets/meta/about.jpg',
+    );
+    expect(attribute('meta[property="og:image:alt"]')).toContain('Jean-Luc');
+
+    service.setPage('legal-mentions');
+    expect(attribute(image)).toBe(
+      'https://cinqdecoeur.fr/assets/meta/landscape.jpg',
+    );
+  });
+
   it('keeps the email out of the structured data', () => {
     service.setPage('');
     const http = TestBed.inject(HttpTestingController);

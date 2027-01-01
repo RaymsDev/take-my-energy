@@ -1,7 +1,7 @@
 import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { forkJoin, shareReplay, Subscription } from 'rxjs';
-import { SEO_PAGES, SITE_NAME, SITE_URL } from '../configs';
+import { DEFAULT_SEO_IMAGE, SEO_PAGES, SITE_NAME, SITE_URL } from '../configs';
 import { createStructuredData } from '../data/services.data';
 import { HealthcareService } from './healthcare.service';
 import { JsonLdService } from './json-ld.service';
@@ -34,6 +34,7 @@ export class SeoService {
     if (!page) return;
 
     const url = `${SITE_URL}/${path}`;
+    const image = page.image ?? DEFAULT_SEO_IMAGE;
     const canonical = this.document.createElement('link');
     canonical.rel = 'canonical';
     canonical.href = url;
@@ -46,6 +47,11 @@ export class SeoService {
       property: 'og:description',
       content: page.description,
     });
+    this.meta.updateTag({
+      property: 'og:image',
+      content: `${SITE_URL}/assets/meta/${image.file}`,
+    });
+    this.meta.updateTag({ property: 'og:image:alt', content: image.alt });
 
     this.structuredData = this.content$.subscribe(([cares, offices]) =>
       this.jsonLd.setStructuredData(createStructuredData(path, cares, offices)),
