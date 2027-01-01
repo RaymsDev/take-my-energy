@@ -1,6 +1,7 @@
 <nav
+  aria-label="Navigation principale"
   class="navbar"
-  [class.scrolled]="isScrolled"
+  [class.on-photo]="!isScrolled"
   [class.menu-open]="isMenuOpen"
 >
   <a
@@ -9,93 +10,67 @@
     (click)="closeMenu()"
     aria-label="Cinq de Cœur - Accueil"
   >
-    <img
-      src="assets/logo.webp"
-      alt="Logo Cinq de Cœur"
-      class="navbar__logo-image"
-    />
+    <img src="assets/logo.webp" alt="" width="44" height="44" />
+    <span class="navbar__name">Cinq de Cœur</span>
   </a>
 
-  <div
-    id="main-nav"
-    class="navbar__menu"
-    [class.active]="isMenuOpen"
-    role="navigation"
-    aria-label="Navigation principale"
-  >
-    <div class="navbar__menu-deco" aria-hidden="true">
-      <span class="navbar__menu-deco__line"></span>
-      <span class="navbar__menu-deco__brand">Cinq de Cœur</span>
-      <span class="navbar__menu-deco__line"></span>
-    </div>
-
-    <ul class="navbar__menu-list">
-      <li class="navbar__menu-item">
-        <a
-          routerLink="/"
-          routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          (click)="closeMenu()"
-          class="navbar__menu-link"
-          >Accueil</a
-        >
-      </li>
-      <li class="navbar__menu-item">
-        <a
-          routerLink="/healthcare"
-          routerLinkActive="active"
-          (click)="closeMenu()"
-          class="navbar__menu-link"
-          >Soins</a
-        >
-      </li>
-      <li class="navbar__menu-item">
-        <a
-          routerLink="/office"
-          routerLinkActive="active"
-          (click)="closeMenu()"
-          class="navbar__menu-link"
-          >Cabinets</a
-        >
-      </li>
-      <li class="navbar__menu-item">
-        <a
-          routerLink="/about"
-          routerLinkActive="active"
-          (click)="closeMenu()"
-          class="navbar__menu-link"
-          >Qui suis-je</a
-        >
-      </li>
-      <li class="navbar__menu-item">
-        <a
-          [href]="bookingUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          (click)="onBookingClick()"
-          class="navbar__menu-link btn"
-          aria-label="Réserver une séance (ouvre un nouvel onglet)"
-        >
-          Réservation
-        </a>
-      </li>
-    </ul>
-
-    <p class="navbar__menu-foot" aria-hidden="true">
-      Énergéticien &amp; Magnétiseur
-    </p>
-  </div>
-
   <button
+    #menuButton
+    type="button"
     class="navbar__hamburger"
     [class.active]="isMenuOpen"
     (click)="toggleMenu()"
     [attr.aria-expanded]="isMenuOpen"
-    aria-label="Ouvrir le menu de navigation"
+    [attr.aria-label]="isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
     aria-controls="main-nav"
   >
     <span class="navbar__hamburger-bar"></span>
     <span class="navbar__hamburger-bar"></span>
-    <span class="navbar__hamburger-bar"></span>
   </button>
+
+  <div id="main-nav" class="navbar__menu" [class.active]="isMenuOpen">
+    <ul class="navbar__list" appSlidingPill=".active">
+      <li>
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeMenu()"
+          class="navbar__link"
+          >Accueil</a
+        >
+      </li>
+      <li>
+        <a
+          routerLink="/healthcare"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          (click)="closeMenu()"
+          class="navbar__link"
+          >Soins</a
+        >
+      </li>
+      <li>
+        <a
+          routerLink="/office"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          (click)="closeMenu()"
+          class="navbar__link"
+          >Cabinets</a
+        >
+      </li>
+      <li>
+        <a
+          routerLink="/about"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          (click)="closeMenu()"
+          class="navbar__link"
+          >Qui suis-je</a
+        >
+      </li>
+    </ul>
+  </div>
 </nav>

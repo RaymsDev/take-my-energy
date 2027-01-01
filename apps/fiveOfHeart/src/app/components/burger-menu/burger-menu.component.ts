@@ -2,32 +2,34 @@ import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
   DestroyRef,
+  ElementRef,
   HostListener,
   Inject,
   OnInit,
   PLATFORM_ID,
+  ViewChild,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs/operators';
-import { SITE_CONFIG } from '../../configs';
-import { AnalyticsService } from '../../services';
+import { SlidingPillDirective } from '../../directives/sliding-pill.directive';
+
+/** Pages opening on a photo: the bar stays transparent until scrolling. */
+const PHOTO_HEADER_PAGES = ['/', '/session'];
 
 @Component({
   selector: 'app-burger-menu',
-  imports: [RouterModule],
+  imports: [RouterModule, SlidingPillDirective],
   templateUrl: './burger-menu.component.html',
   styleUrl: './burger-menu.component.scss',
-  providers: [AnalyticsService],
 })
 export class BurgerMenuComponent implements OnInit {
-  public bookingUrl: string = SITE_CONFIG['BOOKING'];
+  @ViewChild('menuButton') menuButton!: ElementRef<HTMLButtonElement>;
   isMenuOpen = false;
   isScrolled = false;
-  private isHomePage = true;
+  private hasPhotoHeader = true;
 
   constructor(
-    private analyticsService: AnalyticsService,
     private router: Router,
     private destroyRef: DestroyRef,
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -44,47 +46,64 @@ export class BurgerMenuComponent implements OnInit {
         )
         .subscribe((e: NavigationEnd) => {
           this.checkRoute(e.urlAfterRedirects);
-          this.isMenuOpen = false;
-          this.setBodyScroll(true);
+          this.closeMenu();
         });
     }
   }
 
   @HostListener('window:scroll')
   onScroll(): void {
-    if (this.isHomePage && isPlatformBrowser(this.platformId)) {
-      this.isScrolled = window.scrollY > 60;
+    if (this.hasPhotoHeader && isPlatformBrowser(this.platformId)) {
+      this.isScrolled = this.isPastPhoto();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.isMenuOpen) {
+      this.closeMenu();
+      this.menuButton.nativeElement.focus();
+    }
+  }
+
+  /** The panel only exists on small screens: never leave the page locked. */
+  @HostListener('window:resize')
+  onResize(): void {
+    if (this.isMenuOpen && window.innerWidth > 900) {
+      this.closeMenu();
     }
   }
 
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
-    this.setBodyScroll(!this.isMenuOpen);
+    this.setPageLocked(this.isMenuOpen);
   }
 
   closeMenu(): void {
     this.isMenuOpen = false;
-    this.setBodyScroll(true);
+    this.setPageLocked(false);
   }
 
-  onBookingClick(): void {
-    this.analyticsService.trackEvent('booking', 'navbar');
-    this.isMenuOpen = false;
-    this.setBodyScroll(true);
+  private isPastPhoto(): boolean {
+    return window.scrollY > Math.min(window.innerHeight, 1100) * 0.82;
   }
 
-  private setBodyScroll(enabled: boolean): void {
+  private setPageLocked(locked: boolean): void {
     if (isPlatformBrowser(this.platformId)) {
-      document.body.style.overflow = enabled ? '' : 'hidden';
+      document.body.style.overflow = locked ? 'hidden' : '';
+      document
+        .querySelectorAll('main, app-footer')
+        .forEach((element) => element.toggleAttribute('inert', locked));
     }
   }
 
   private checkRoute(url: string): void {
-    this.isHomePage = url === '/' || url === '';
-    if (!this.isHomePage) {
+    const path = url.split(/[?#]/)[0] || '/';
+    this.hasPhotoHeader = PHOTO_HEADER_PAGES.includes(path);
+    if (!this.hasPhotoHeader) {
       this.isScrolled = true;
     } else if (isPlatformBrowser(this.platformId)) {
-      this.isScrolled = window.scrollY > 60;
+      this.isScrolled = this.isPastPhoto();
     }
   }
 }
