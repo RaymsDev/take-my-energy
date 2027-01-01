@@ -8,11 +8,11 @@
         "sections": [
           {
             "subtitle": "Les bienfaits des soins énergétiques :",
-            "text": "Les soins énergétiques sont une thérapie qui procure de nombreux bienfaits. Ils visent à purifier le corps et l’esprit, augmenter le taux vibratoire, et harmoniser les chakras. Les thérapies énergétiques utilisent « l’énergie » pour guérir physiquement, émotionnellement et spirituellement."
+            "text": "Les soins énergétiques sont une pratique de bien-être. Ils visent à purifier le corps et l’esprit, augmenter le taux vibratoire, et harmoniser les chakras. Ils s’appuient sur « l’énergie » pour accompagner la personne sur les plans physique, émotionnel et spirituel."
           },
           {
             "subtitle": "Équilibre et revitalisation :",
-            "text": "Les soins énergétiques se concentrent sur les champs énergétiques autour du corps et incluent des sources d’énergie pour influencer la santé. Lorsque l’énergie est fluide et équilibrée, nous sommes en bonne santé, mais un blocage peut créer un déséquilibre."
+            "text": "Les soins énergétiques se concentrent sur les champs énergétiques autour du corps et cherchent à les rééquilibrer. Dans cette approche, une énergie fluide s’accompagne d’une sensation de bien-être, et un blocage peut créer un déséquilibre."
           }
         ]
       },
@@ -21,8 +21,8 @@
         "alt": "Pierres empilées sur du sable",
         "sections": [
           {
-            "subtitle": "Une thérapie pour tous :",
-            "text": "Le soin énergétique est bénéfique pour tous : adolescents, jeunes parents, personnes en milieu de vie ou en âge avancé. Il permet de gérer les émotions, le stress, et d’améliorer la vitalité. C’est une thérapie qui harmonise les chakras, libère des blocages et revitalise l’énergie vitale."
+            "subtitle": "Un soin pour tous :",
+            "text": "Le soin énergétique s’adresse à tous : adolescents, jeunes parents, personnes en milieu de vie ou en âge avancé. Il aide à accueillir ses émotions, à s’éloigner du stress et à retrouver de la vitalité. C’est une pratique qui harmonise les chakras, libère des blocages et revitalise l’énergie vitale."
           },
           {
             "subtitle": "Déroulement d'une séance :",
@@ -33,7 +33,7 @@
     ]
   },
   "holistic-massage": {
-    "title": "Détails sur le Massage Holistique",
+    "title": "Massage holistique",
     "blocks": [
       {
         "image": "assets/holistic.webp",
@@ -107,11 +107,11 @@
         "sections": [
           {
             "subtitle": "Pour qui ?",
-            "text": "Le micro-massage crânien est une technique de relaxation qui s’adresse à tous. Il est particulièrement apprécié des personnes qui souffrent de tensions musculaires, de maux de tête, ou de stress. Employés, managers... tout le monde peut bénéficier de cette pause détente."
+            "text": "Le micro-massage crânien est une technique de relaxation qui s’adresse à tous. Il est particulièrement apprécié des personnes stressées, ou qui ressentent des tensions dans la nuque et les épaules. Employés, managers... tout le monde peut bénéficier de cette pause détente."
           },
           {
             "subtitle": "Pour quoi ?",
-            "text": "Une méthode efficace pour réduire le stress et les tensions, soulager les cervicales et les maux de tête. Elle améliore la concentration, stimule la créativité et renforce la productivité. En favorisant le bien-être au travail, elle contribue à un environnement sain, motivant et à une meilleure cohésion d’équipe."
+            "text": "Une pause pour s’éloigner du stress et relâcher la nuque, les tempes et le cuir chevelu. Elle aide à retrouver de la concentration. En favorisant le bien-être au travail, elle contribue à un environnement sain, motivant et à une meilleure cohésion d’équipe."
           }
         ]
       },
@@ -121,7 +121,7 @@
         "sections": [
           {
             "subtitle": "Déroulement d’une séance:",
-            "text": "En 10 à 20 minutes, la séance combine respiration guidée, massage crânien ciblé (cuir chevelu, tempes, base du crâne) et étirements légers pour relâcher les tensions, réduire le stress et améliorer la concentration. Elle se conclut par un retour au calme et des conseils pratiques pour intégrer des pauses relaxantes au quotidien."
+            "text": "En 15 minutes environ, la séance combine respiration guidée, massage crânien ciblé (cuir chevelu, tempes, base du crâne) et étirements légers pour relâcher les tensions, réduire le stress et améliorer la concentration. Elle se conclut par un retour au calme et des conseils pratiques pour intégrer des pauses relaxantes au quotidien."
           },
           {
             "subtitle": "Avantages :",

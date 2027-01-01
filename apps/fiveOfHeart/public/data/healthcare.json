@@ -71,7 +71,7 @@
     "id": 3,
     "category": "occasion",
     "audience": "Femmes enceintes",
-    "description": "Prenez soin de votre corps pendant la grossesse avec le Massage Prénatal, une pratique spécialement conçue pour soulager les douleurs lombaires, améliorer la circulation et réduire le stress. Ce soin doux et adapté offre un véritable moment de relaxation pour la future maman tout en créant un lien apaisant avec son bébé.",
+    "description": "Prenez soin de votre corps pendant la grossesse avec le Massage Prénatal, une pratique spécialement conçue pour apporter du confort pendant la grossesse et offrir une pause loin du stress. Ce soin doux et adapté offre un véritable moment de relaxation pour la future maman tout en créant un lien apaisant avec son bébé.",
     "duration": {
       "value": 60,
       "unitText": "min"
@@ -103,7 +103,7 @@
     "id": 4,
     "category": "energy",
     "audience": "Adultes - Enfants",
-    "description": "Découvrez une méthode ancestrale, souvent appelée «coupeur de feu», pour apaiser instantanément les brûlures, qu'elles soient superficielles ou profondes. Ce soin aide à réduire les douleurs intenses, favoriser la cicatrisation et calmer les sensations de chaleur ou de brûlure. Une solution naturelle pour les adultes et les enfants, adaptée aux petits accidents du quotidien.",
+    "description": "Découvrez une méthode ancestrale, souvent appelée « coupeur de feu », que la tradition utilise pour apaiser la sensation de chaleur et de brûlure. Ce soin s'adresse aux adultes et aux enfants, après un petit accident du quotidien. Il vient en complément des soins médicaux, jamais à leur place.",
     "duration": {
       "value": 30,
       "unitText": "min"
@@ -135,7 +135,7 @@
     "id": 5,
     "category": "massage",
     "audience": "Adultes",
-    "description": "Soulagez efficacement les tensions musculaires grâce au Massage Knap, une technique thérapeutique ciblée. Ce soin se concentre sur 18 points stratégiques du corps pour libérer les tensions accumulées et stimuler la circulation énergétique. Recommandé pour les personnes sujettes au stress, aux douleurs chroniques ou à la fatigue musculaire, ce massage offre un véritable moment de lâcher-prise et de bien-être.",
+    "description": "Relâchez les tensions musculaires grâce au Massage Knap, une technique ciblée. Ce soin se concentre sur 18 points stratégiques du corps pour libérer les tensions accumulées et stimuler la circulation énergétique. Apprécié en période de stress ou de fatigue musculaire, ce massage offre un véritable moment de lâcher-prise et de bien-être.",
     "duration": {
       "value": 45,
       "unitText": "min"
@@ -167,7 +167,7 @@
     "id": 6,
     "category": "energy",
     "audience": "Adultes - Enfants",
-    "description": "Redécouvrez une tradition ancestrale avec les bougies d'oreille Hopi. Ce soin naturel aide à éliminer les impuretés auriculaires tout en offrant une profonde relaxation. Grâce à leur action douce et calorique, ces bougies favorisent une meilleure hygiène auriculaire et procurent une sensation de calme et de bien-être. Idéal pour apaiser les tensions du quotidien.",
+    "description": "Offrez-vous une pause au calme avec les bougies d'oreille Hopi. Ce soin doux offre une profonde relaxation. La chaleur légère de ces bougies procure une sensation de calme et de bien-être. Il ne sert pas à nettoyer l'oreille, et il est à éviter en cas de problème d'oreille ou de tympan.",
     "duration": {
       "value": 30,
       "unitText": "min"
@@ -199,7 +199,7 @@
     "id": 7,
     "category": "massage",
     "audience": "Adultes - Enfants",
-    "description": "Profitez d'un moment de détente absolue avec le micro massage crânien. En ciblant les points d'énergie du crâne et de la nuque, ce soin aide à soulager les maux de tête, réduire le stress et libérer les tensions musculaires. Un massage idéal pour retrouver équilibre, clarté mentale et bien-être global.",
+    "description": "Profitez d'un moment de détente absolue avec le micro massage crânien. En ciblant les points d'énergie du crâne et de la nuque, ce soin aide à relâcher la tête et la nuque et à s'éloigner du stress. Un massage idéal pour retrouver équilibre, clarté mentale et bien-être global.",
     "duration": {
       "value": 45,
       "unitText": "min"
@@ -231,7 +231,7 @@
     "id": 8,
     "category": "massage",
     "audience": "Adultes",
-    "description": "Découvrez les bienfaits des pierres chaudes pour un massage profondément relaxant. Grâce à leur action thermique, ces pierres naturelles aident à détendre les muscles, stimuler la circulation sanguine et apaiser les tensions. Un soin idéal pour retrouver vitalité, équilibre et sérénité, tout en profitant d'un moment de détente absolue.",
+    "description": "Découvrez les bienfaits des pierres chaudes pour un massage profondément relaxant. Grâce à leur action thermique, ces pierres naturelles aident à détendre les muscles, stimuler la circulation sanguine et apaiser les tensions. Un soin idéal pour retrouver vitalité, équilibre et sérénité, tout en profitant d'un moment de détente absolue. Enceinte, préférez le massage prénatal.",
     "duration": {
       "value": 60,
       "unitText": "min"
@@ -256,7 +256,7 @@
     "id": 9,
     "category": "occasion",
     "audience": "Adultes - Enfants",
-    "description": "Partagez un moment de complicité et de détente avec le massage en duo. Ce soin relaxant et harmonisant est idéal pour se ressourcer à deux et renforcer les liens affectifs. Grâce à des mouvements fluides et enveloppants. Ce massage offre un véritable voyage sensoriel pour retrouver équilibre, bien-être et harmonie.",
+    "description": "Partagez un moment de complicité et de détente avec le massage en duo. Ce soin relaxant et harmonisant est idéal pour se ressourcer à deux et renforcer les liens affectifs. Grâce à des mouvements fluides et enveloppants, ce massage offre un véritable voyage sensoriel pour retrouver équilibre, bien-être et harmonie.",
     "duration": {
       "value": 60,
       "unitText": "min"
