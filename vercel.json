@@ -2,16 +2,49 @@
   "git": {
     "deploymentEnabled": false
   },
-  "framework": "angular",
+  "framework": null,
   "buildCommand": "npm run build:front",
   "outputDirectory": "dist/five-of-heart/browser",
   "installCommand": "npm install",
   "devCommand": "npm run dev:front",
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*-[A-Z0-9]{8}\\.(?:js|css))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(admin.*|index\\.csr\\.html)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/:path*",
       "destination": "https://take-my-energy.onrender.com/api/:path*"
     },
-    { "source": "/((?!assets|.*\\..*).*)", "destination": "/index.html" }
+    {
+      "source": "/admin/:path*",
+      "destination": "/index.csr.html"
+    }
   ]
 }
