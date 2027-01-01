@@ -1,13 +1,25 @@
 <div class="session-page">
-  <header class="session-hero">
-    <div class="session-hero__bg" aria-hidden="true"></div>
-    <div class="session-hero__content">
-      <p class="session-hero__eyebrow">
-        <i class="fa-solid fa-leaf" aria-hidden="true"></i>
-        Bien-être &amp; Énergies
-      </p>
-      <h1 class="session-hero__title">Déroulé d'une<br />Séance de Soin</h1>
-      <p class="session-hero__desc">
+  <header class="photo-head">
+    <picture>
+      <source
+        media="(max-width: 768px)"
+        srcset="assets/massage_tattooed_woman_mobile.webp"
+      />
+      <img
+        class="photo-head__img"
+        src="assets/massage_tattooed_woman.webp"
+        alt=""
+        width="2500"
+        height="1667"
+        fetchpriority="high"
+      />
+    </picture>
+    <h1 class="photo-head__title">
+      <span class="photo-head__line"><span>Comment se passe</span></span
+      >&ngsp;<span class="photo-head__line"><span>une séance</span></span>
+    </h1>
+    <div class="photo-head__row">
+      <p class="photo-head__lead">
         Un moment dédié à votre bien-être, personnalisé selon vos besoins et vos
         attentes, dans un cadre propice à la détente et à la reconnexion avec
         soi-même.
@@ -15,50 +27,34 @@
     </div>
   </header>
 
-  <div class="session-info">
-    <div class="session-info__item">
-      <i class="fa-regular fa-clock" aria-hidden="true"></i>
-      <div>
-        <span class="session-info__item__label">Durée</span>
-        <span class="session-info__item__value">1h à 1h30</span>
-      </div>
+  <dl class="session-info">
+    <div>
+      <dt>Durée</dt>
+      <dd>1h à 1h30</dd>
     </div>
-    <div class="session-info__item">
-      <i class="fa-solid fa-spa" aria-hidden="true"></i>
-      <div>
-        <span class="session-info__item__label">Cadre</span>
-        <span class="session-info__item__value">Ambiance apaisante</span>
-      </div>
+    <div>
+      <dt>Cadre</dt>
+      <dd>Ambiance apaisante</dd>
     </div>
-    <div class="session-info__item">
-      <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
-      <div>
-        <span class="session-info__item__label">Approche</span>
-        <span class="session-info__item__value">Personnalisée</span>
-      </div>
+    <div>
+      <dt>Approche</dt>
+      <dd>Personnalisée</dd>
     </div>
-    <div class="session-info__item">
-      <i class="fa-solid fa-droplet" aria-hidden="true"></i>
-      <div>
-        <span class="session-info__item__label">Options</span>
-        <span class="session-info__item__value">Huiles essentielles</span>
-      </div>
+    <div>
+      <dt>Options</dt>
+      <dd>Huiles essentielles</dd>
     </div>
-  </div>
+  </dl>
 
   <div class="session-page__body">
     <section class="session-block">
-      <div class="session-block__header">
-        <span class="session-block__header__num" aria-hidden="true">01</span>
-        <h2 class="session-block__header__title">
-          Première Séance : Entretien Préliminaire
-        </h2>
-      </div>
-      <div class="session-block__content">
+      <h2 class="title-l" appReveal>
+        La première séance commence par un échange
+      </h2>
+      <div appReveal [revealIndex]="1">
         <p>
-          La première séance commence par un moment d'échange. Le praticien
-          prend le temps de se présenter, d'expliquer son approche et son cadre
-          de travail, tout en répondant à vos questions.
+          Le praticien prend le temps de se présenter, d'expliquer son approche
+          et son cadre de travail, tout en répondant à vos questions.
         </p>
         <p>
           Vous êtes invité(e) à partager, si vous le souhaitez, les raisons de
@@ -71,105 +67,11 @@
       </div>
     </section>
 
-    <section class="session-steps">
-      <div class="session-steps__header">
-        <span class="session-steps__header__num" aria-hidden="true">02</span>
-        <h2 class="session-steps__header__title">Déroulement d'une Séance</h2>
-      </div>
-
-      <ol class="session-steps__list" aria-label="Étapes d'une séance de soin">
-        <li class="session-step">
-          <div class="session-step__marker" aria-hidden="true">
-            <span class="session-step__marker__num">1</span>
-            <span class="session-step__marker__line"></span>
-          </div>
-          <div class="session-step__content">
-            <h3 class="session-step__title">
-              <i class="fa-solid fa-comments" aria-hidden="true"></i>
-              Temps d'accueil
-            </h3>
-            <p class="session-step__desc">
-              Un échange pour faire le point sur vos besoins et vos ressentis du
-              moment, et pour créer un espace de confiance mutuelle.
-            </p>
-          </div>
-        </li>
-
-        <li class="session-step">
-          <div class="session-step__marker" aria-hidden="true">
-            <span class="session-step__marker__num">2</span>
-            <span class="session-step__marker__line"></span>
-          </div>
-          <div class="session-step__content">
-            <h3 class="session-step__title">
-              <i class="fa-solid fa-seedling" aria-hidden="true"></i>
-              Préparation
-            </h3>
-            <p class="session-step__desc">
-              Une phase pour vous recentrer et vous mettre dans de bonnes
-              conditions, en vous ancrant dans l'instant présent.
-            </p>
-          </div>
-        </li>
-
-        <li class="session-step">
-          <div class="session-step__marker" aria-hidden="true">
-            <span class="session-step__marker__num">3</span>
-            <span class="session-step__marker__line"></span>
-          </div>
-          <div class="session-step__content">
-            <h3 class="session-step__title">
-              <i class="fa-solid fa-hand-sparkles" aria-hidden="true"></i>
-              Pratique du soin
-            </h3>
-            <p class="session-step__desc">
-              Le praticien utilise des techniques spécifiques adaptées à vos
-              besoins, dans le respect de vos préférences et de vos limites.
-            </p>
-          </div>
-        </li>
-
-        <li class="session-step">
-          <div class="session-step__marker" aria-hidden="true">
-            <span class="session-step__marker__num">4</span>
-            <span class="session-step__marker__line"></span>
-          </div>
-          <div class="session-step__content">
-            <h3 class="session-step__title">
-              <i class="fa-solid fa-moon" aria-hidden="true"></i>
-              Temps d'intégration
-            </h3>
-            <p class="session-step__desc">
-              Un moment de repos ou de méditation pour assimiler les bienfaits
-              du soin et prolonger son effet.
-            </p>
-          </div>
-        </li>
-
-        <li class="session-step session-step--last">
-          <div class="session-step__marker" aria-hidden="true">
-            <span class="session-step__marker__num">5</span>
-          </div>
-          <div class="session-step__content">
-            <h3 class="session-step__title">
-              <i class="fa-solid fa-sun" aria-hidden="true"></i>
-              Retour progressif
-            </h3>
-            <p class="session-step__desc">
-              Un temps de transition pour vous reconnecter à votre quotidien
-              tout en conservant les bienfaits du soin.
-            </p>
-          </div>
-        </li>
-      </ol>
-    </section>
+    <app-session-steps></app-session-steps>
 
     <section class="session-block">
-      <div class="session-block__header">
-        <span class="session-block__header__num" aria-hidden="true">03</span>
-        <h2 class="session-block__header__title">Clôture de la Séance</h2>
-      </div>
-      <div class="session-block__content">
+      <h2 class="title-l" appReveal>La séance se termine en douceur</h2>
+      <div appReveal [revealIndex]="1">
         <p>
           La séance se termine par un temps d'échange, où vous pouvez, si vous
           le souhaitez, partager votre ressenti et poser des questions.
@@ -181,16 +83,15 @@
       </div>
     </section>
 
-    <div class="session-cta">
-      <p class="session-cta__text">Prêt(e) à vivre votre première séance ?</p>
+    <div class="book-band">
+      <h2 class="title-l">Prêt(e) à vivre votre première séance ?</h2>
       <a
         [href]="bookingUrl"
         target="_blank"
         rel="noopener noreferrer"
-        class="session-cta__btn"
+        class="cta"
         aria-label="Prendre rendez-vous en ligne (ouvre un nouvel onglet)"
       >
-        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
         Prendre rendez-vous
       </a>
     </div>

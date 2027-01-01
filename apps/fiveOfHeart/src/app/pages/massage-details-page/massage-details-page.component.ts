@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SITE_CONFIG } from '../../configs';
+import { RevealDirective } from '../../directives/reveal.directive';
 import { MassageContent } from '../../models/massages.model';
 import { MassageService } from '../../services/massage.service';
 
@@ -8,11 +9,12 @@ import { MassageService } from '../../services/massage.service';
   selector: 'app-massage-details-page',
   templateUrl: './massage-details-page.component.html',
   styleUrls: ['./massage-details-page.component.scss'],
-  imports: [],
+  imports: [RouterLink, RevealDirective],
   providers: [MassageService],
 })
 export class MassageDetailsPageComponent implements OnInit {
-  content!: MassageContent;
+  content?: MassageContent;
+  notFound = false;
   public bookingUrl: string = SITE_CONFIG['BOOKING'];
 
   constructor(
@@ -32,6 +34,7 @@ export class MassageDetailsPageComponent implements OnInit {
   loadContent(type: string): void {
     this.massageService.getMassageContent(type).subscribe((content) => {
       this.content = content;
+      this.notFound = !content;
     });
   }
 }

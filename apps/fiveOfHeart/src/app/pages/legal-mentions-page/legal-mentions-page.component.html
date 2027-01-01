@@ -1,11 +1,11 @@
 <div class="legal-mentions">
-  <h2 class="legal-mentions__title">Mentions Légales</h2>
+  <h1 class="legal-mentions__title">Mentions Légales</h1>
   <div class="legal-mentions__content">
     @for (mention of legalMentions; track $index) {
-      <span class="legal-mentions__content__section">
-        <h3 class="legal-mentions__content__section__subtitle">
+      <section class="legal-mentions__content__section">
+        <h2 class="legal-mentions__content__section__subtitle">
           {{ mention.title }}
-        </h3>
+        </h2>
         @for (mention of mention.content; track $index) {
           @if (isString(mention)) {
             <p class="legal-mentions__content__section__txt">{{ mention }}</p>
@@ -20,7 +20,7 @@
             </div>
           }
         }
-      </span>
+      </section>
     }
   </div>
 </div>
