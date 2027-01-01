@@ -1,181 +1,194 @@
-.offices-page {
-  background: var(--c-bg);
-}
-
-.offices-hero {
-  position: relative;
-  min-height: 320px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-
-  &__bg {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      150deg,
-      rgba(42, 26, 14, 0.92) 0%,
-      rgba(110, 81, 64, 0.68) 100%
-    );
-  }
-
-  &__content {
-    position: relative;
-    z-index: 1;
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 112px 32px 56px;
-    text-align: center;
-    width: 100%;
-  }
-
-  &__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--c-gold-light);
-    margin-bottom: 16px;
-
-    i {
-      font-size: 14px;
-    }
-  }
+.offices {
+  padding: clamp(24px, 2.6vw, 40px) var(--edge) clamp(64px, 8vw, 128px);
 
   &__title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: clamp(38px, 5vw, 61px);
-    line-height: 1.1;
-    letter-spacing: 0.02em;
-    color: var(--c-text-on-dark);
-    margin-bottom: 16px;
-  }
-
-  &__sub {
-    font-size: 16px;
-    color: rgba(232, 213, 183, 0.8);
-    line-height: 1.7;
-    max-width: 480px;
-    margin: 0 auto;
+    margin-bottom: 22px;
   }
 }
 
-.offices-grid {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 80px 32px 96px;
+.office {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
-}
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 64px);
+  margin-top: 28px;
 
-.office-card {
-  &__visual {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 6px 32px rgba(42, 26, 14, 0.16);
-    transition: box-shadow 0.3s ease;
-    cursor: default;
+  &[hidden] {
+    display: none;
+  }
 
-    &:hover {
-      box-shadow: 0 14px 52px rgba(42, 26, 14, 0.24);
+  &__photos {
+    position: sticky;
+    top: calc(var(--nav-h) + 16px);
+    display: grid;
+    gap: 12px;
+    height: clamp(480px, calc(100vh - 290px), 700px);
+
+    &--side {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &--stacked {
+      grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+
+      > :first-child img {
+        object-position: 50% 35%;
+      }
+    }
+
+    > div {
+      min-height: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
   }
 
-  &__img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.6s ease;
-
-    .office-card__visual:hover & {
-      transform: scale(1.04);
-    }
-  }
-
-  &__overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(14, 7, 3, 0.88) 0%,
-      rgba(14, 7, 3, 0.38) 40%,
-      transparent 65%
-    );
-    pointer-events: none;
-  }
-
-  &__caption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 28px 32px;
-  }
-
-  &__num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 12px;
-    font-weight: 300;
-    color: var(--c-gold);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 6px;
-  }
-
-  &__title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: clamp(22px, 2.2vw, 30px);
-    color: #fff;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
-    margin-bottom: 7px;
+  &__name {
+    font-size: clamp(28px, 2.8vw, 42px);
   }
 
   &__address {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.68);
+    margin: 10px 0;
+    color: var(--c-cta-hover);
+    font-weight: 600;
+  }
 
-    i {
-      font-size: 11px;
+  &__info > p {
+    font-size: 18px;
+  }
+
+  &__count {
+    margin: 22px 0 10px;
+    font-size: 22px;
+  }
+
+  &__cares {
+    list-style: none;
+  }
+
+  &__care {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 18px;
+    padding: 6px 6px 6px 18px;
+    border-radius: 29px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+
+    &:nth-child(odd) {
+      background: var(--c-bg-alt);
+    }
+
+    strong {
+      font-weight: 600;
     }
   }
 
-  &__desc {
-    margin-top: 16px;
-    padding: 0 4px;
-    font-size: 15px;
-    color: var(--c-text-secondary);
-    line-height: 1.72;
+  &__book {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 23px;
+    background: var(--c-sand);
+    color: var(--c-heading);
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+
+    &:hover {
+      background: var(--c-cta);
+      color: #fff;
+    }
   }
 }
 
-@media (max-width: 768px) {
-  .offices-hero {
-    min-height: 260px;
+/* Plays again each time a place is picked */
+@media (prefers-reduced-motion: no-preference) {
+  .office {
+    &__photos > div {
+      animation: open-photo 1s var(--ease-out) backwards;
 
-    &__content {
-      padding: 96px 20px 48px;
+      &:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+
+      img {
+        animation: settle-photo 1.4s var(--ease-out);
+      }
     }
-    &__sub {
-      font-size: 14px;
+
+    &__info > * {
+      animation: follow 0.7s var(--ease-out) 0.08s backwards;
+    }
+
+    &__care {
+      animation: follow 0.6s var(--ease-out) backwards;
+
+      @for $i from 1 through 8 {
+        &:nth-child(#{$i}) {
+          animation-delay: #{100 + $i * 40}ms;
+        }
+      }
     }
   }
+}
 
-  .offices-grid {
-    grid-template-columns: 1fr;
-    padding: 48px 20px 64px;
-    gap: 32px;
+@keyframes open-photo {
+  from {
+    clip-path: inset(100% 0 0 round 20px);
+  }
+  to {
+    clip-path: inset(0 round 20px);
+  }
+}
+
+@keyframes settle-photo {
+  from {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes follow {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@media (max-width: 900px) {
+  .office {
+    grid-template-columns: minmax(0, 1fr);
+
+    &__photos {
+      position: static;
+      height: clamp(280px, 74vw, 520px);
+
+      &--stacked {
+        height: clamp(400px, 104vw, 680px);
+      }
+    }
+
+    &__care {
+      gap: 10px;
+      padding-left: 14px;
+    }
+
+    &__book {
+      padding: 0 14px;
+    }
   }
 }
