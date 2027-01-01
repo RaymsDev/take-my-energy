@@ -1,109 +1,110 @@
-:host {
+.wave {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 32px;
-}
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: 20px;
+  list-style: none;
 
-.massages {
-  display: block;
-  border-radius: 14px;
-  overflow: hidden;
-  transition:
-    transform 0.4s ease,
-    box-shadow 0.4s ease;
-  box-shadow: 0 2px 14px var(--c-shadow);
-
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(61, 45, 35, 0.22);
+  &__link {
+    display: block;
+    color: inherit;
   }
 
-  &__content {
-    position: relative;
-    cursor: pointer;
+  &__photo {
+    display: block;
+    height: clamp(230px, 21vw, 300px);
+    overflow: hidden;
+    border-radius: var(--radius);
 
-    &__img {
+    img {
+      display: block;
       width: 100%;
-      aspect-ratio: 3 / 4;
+      height: 100%;
       object-fit: cover;
-      display: block;
-      transition: transform 0.5s ease;
+      transform: scale(1.001);
+    }
+  }
 
-      .massages:hover & {
-        transform: scale(1.06);
+  &__item:nth-child(even) &__photo {
+    height: clamp(290px, 27vw, 390px);
+  }
+
+  &__item:nth-child(3) &__photo {
+    height: clamp(350px, 33vw, 470px);
+  }
+
+  strong {
+    display: block;
+    margin-top: 16px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  &__info {
+    color: var(--c-text-secondary);
+    font-size: 17px;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &__link:hover img {
+      transform: scale(1.07);
+    }
+  }
+}
+
+/* The five photos drift at their own pace while scrolling */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wave {
+      view-timeline: --wave;
+
+      &__item {
+        animation: drift linear both;
+        animation-timeline: --wave;
+        animation-range: cover;
+      }
+
+      &__item:nth-child(even) {
+        --drift: 46px;
+      }
+
+      &__item:nth-child(3) {
+        --drift: 74px;
       }
     }
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(22, 12, 6, 0.75) 0%,
-        rgba(22, 12, 6, 0.2) 45%,
-        transparent 70%
-      );
-      transition: opacity 0.4s ease;
-    }
-
-    &__title {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 1;
-      padding: 32px 20px 20px;
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 400;
-      font-size: clamp(16px, 1.5vw, 20px);
-      letter-spacing: 0.02em;
-      color: var(--c-text-on-dark);
-      text-align: center;
-      transition: transform 0.3s ease;
-
-      .massages:hover & {
-        transform: translateY(-3px);
-      }
-    }
-
-    &__title::after {
-      content: '';
-      display: block;
-      width: 0;
-      height: 1px;
-      background: var(--c-gold);
-      margin: 6px auto 0;
-      transition: width 0.35s ease;
-    }
-
-    .massages:hover &__title::after {
-      width: 32px;
-    }
   }
 }
 
-@media (max-width: 1024px) {
-  :host {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+@keyframes drift {
+  from {
+    transform: translateY(var(--drift, 18px));
+  }
+  to {
+    transform: translateY(calc(-1 * var(--drift, 18px)));
   }
 }
 
-@media (max-width: 640px) {
-  :host {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    padding: 0 16px;
-  }
-}
+@media (max-width: 900px) {
+  .wave {
+    display: flex;
+    align-items: flex-start;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scroll-padding: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
 
-@media (max-width: 420px) {
-  :host {
-    grid-template-columns: 1fr;
-    max-width: 320px;
+    &__item {
+      flex: 0 0 66%;
+      max-width: 290px;
+      scroll-snap-align: start;
+    }
+
+    &__item &__photo {
+      height: 340px !important;
+    }
   }
 }

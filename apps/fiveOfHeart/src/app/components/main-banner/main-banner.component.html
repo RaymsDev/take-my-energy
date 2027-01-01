@@ -1,54 +1,34 @@
-<section class="main-banner" aria-label="Bannière principale">
-  <img
-    src="assets/accessories.webp"
-    alt="Accessoires de bien-être : pierres, bougies et huiles essentielles"
-    class="main-banner__img"
-    fetchpriority="high"
-  />
-  <div class="main-banner__overlay" aria-hidden="true"></div>
+<section class="photo-head" aria-label="Bienvenue">
+  <picture>
+    <source
+      media="(max-width: 768px)"
+      srcset="assets/accessories_mobile.webp"
+    />
+    <img
+      src="assets/accessories.webp"
+      alt=""
+      width="2500"
+      height="1667"
+      class="photo-head__img"
+      fetchpriority="high"
+    />
+  </picture>
 
-  <div class="main-banner__content">
-    <div class="main-banner__content__eyebrow">
-      <span
-        class="main-banner__content__eyebrow__line"
-        aria-hidden="true"
-      ></span>
-      <p class="main-banner__content__eyebrow__text">
-        Jean-Luc Laffuge &mdash; Énergéticien &amp; Magnétiseur
-      </p>
-    </div>
+  <h1 class="photo-head__title">
+    <span class="photo-head__line"><span>Il est temps de</span></span
+    >&ngsp;<span class="photo-head__line"
+      ><span>prendre soin de vous</span></span
+    >
+  </h1>
 
-    <h1 class="main-banner__content__title">
-      Il est temps de prendre soin de vous
-    </h1>
-
-    <p class="main-banner__content__tagline">
-      Massage holistique &nbsp;·&nbsp; Bien-être &nbsp;·&nbsp; Soin énergétique
+  <div class="photo-head__row">
+    <p class="photo-head__lead">
+      Jean-Luc vous accueille près de Dijon, pour un soin énergétique ou un
+      massage, à votre rythme.
     </p>
-
-    <div class="main-banner__content__actions">
-      <a
-        class="main-banner__content__actions__primary"
-        [href]="bookingUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        (click)="onBookingClick()"
-        aria-label="Prendre rendez-vous en ligne (ouvre un nouvel onglet)"
-      >
-        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
-        Prendre RDV en ligne
-      </a>
-      <button
-        class="main-banner__content__actions__secondary"
-        routerLink="/session"
-      >
-        Déroulé d'une séance
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-      </button>
+    <div class="photo-head__links">
+      <a class="text-link" routerLink="/session">Comment se passe une séance</a>
+      <a class="cta cta--light" routerLink="/healthcare">Découvrir les soins</a>
     </div>
-  </div>
-
-  <div class="main-banner__scroll" aria-hidden="true">
-    <span class="main-banner__scroll__dot"></span>
   </div>
 </section>

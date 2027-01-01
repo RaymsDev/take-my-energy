@@ -1,165 +1,72 @@
 .about {
-  position: relative;
-  min-height: 70vh;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  gap: clamp(32px, 6vw, 96px);
+  padding: clamp(72px, 9vw, 144px) var(--edge);
+  background: var(--c-brown);
+  color: var(--c-bg);
 
-  &__bg {
-    position: absolute;
-    inset: 0;
+  &__portrait {
+    max-width: 400px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--c-gold);
 
     img {
+      display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 40%;
-      display: block;
-    }
-
-    &__overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        160deg,
-        rgba(42, 26, 14, 0.82) 0%,
-        rgba(61, 45, 35, 0.72) 100%
-      );
+      height: auto;
     }
   }
 
-  &__body {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 80px 32px;
-    max-width: 620px;
-    width: 100%;
-  }
-
-  &__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 32px;
-
-    &__line {
-      display: block;
-      width: 28px;
-      height: 1px;
-      background: var(--c-gold);
-      flex-shrink: 0;
-    }
-
-    &__text {
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--c-gold-light);
-      white-space: nowrap;
-    }
-  }
-
-  &__profile {
-    margin-bottom: 24px;
-
-    &__img {
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      border: 3px solid var(--c-gold);
-      box-shadow: 0 0 0 7px rgba(201, 168, 125, 0.18);
-      display: block;
-    }
+  &__statement {
+    font-size: clamp(27px, 3.1vw, 46px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
 
   &__name {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: clamp(32px, 5vw, 48px);
-    color: var(--c-text-on-dark);
-    letter-spacing: 0.03em;
-    line-height: 1.1;
-    margin-bottom: 6px;
+    margin-top: 32px;
+    color: #fff;
+    font-size: 22px;
   }
 
   &__role {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--c-gold);
-    margin-bottom: 24px;
+    margin-bottom: 10px;
+    color: var(--c-sand);
+    font-size: 18px;
   }
+}
 
-  &__txt {
-    font-size: 16px;
-    color: rgba(248, 244, 239, 0.85);
-    line-height: 1.8;
-    margin-bottom: 32px;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .about__statement {
+      view-timeline: --statement;
 
-    strong {
-      color: var(--c-text-on-dark);
-      font-weight: 600;
-    }
-  }
-
-  &__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 32px;
-    border: 1.5px solid rgba(201, 168, 125, 0.55);
-    border-radius: 50px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--c-text-on-dark);
-    transition:
-      background 0.25s ease,
-      border-color 0.25s ease,
-      gap 0.2s ease;
-
-    i {
-      font-size: 12px;
-      transition: transform 0.25s ease;
-    }
-
-    &:hover {
-      background: rgba(201, 168, 125, 0.18);
-      border-color: var(--c-gold);
-      gap: 14px;
-
-      i {
-        transform: translateX(4px);
+      span {
+        animation: light-up linear both;
+        animation-timeline: --statement;
+        animation-range: cover calc(12% + var(--i) * 1.4%) cover
+          calc(20% + var(--i) * 1.4%);
       }
     }
   }
 }
 
-@media (max-width: 768px) {
+@keyframes light-up {
+  from {
+    opacity: 0.22;
+  }
+}
+
+@media (max-width: 900px) {
   .about {
-    min-height: 60vh;
+    grid-template-columns: minmax(0, 1fr);
 
-    &__body {
-      padding: 64px 24px;
-    }
-
-    &__profile__img {
-      width: 130px;
-      height: 130px;
-    }
-
-    &__name {
-      font-size: clamp(27px, 7vw, 35px);
+    &__portrait {
+      width: 220px;
     }
   }
 }

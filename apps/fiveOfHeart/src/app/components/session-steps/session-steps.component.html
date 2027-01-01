@@ -1,0 +1,23 @@
+<section class="steps">
+  <h2 class="title-l steps__title" appReveal>
+    Une séance se déroule en cinq temps
+  </h2>
+
+  <!-- Laid out like the pips of the card that gives the practice its name -->
+  <ol class="steps__list" appReveal="group">
+    @for (step of steps; track step.title) {
+      <li class="step" [style.--i]="$index">
+        <svg class="step__heart" viewBox="0 0 64 58" aria-hidden="true">
+          <path
+            d="M32 57C12 42 2 31 2 18 2 8 9 1 18 1c6 0 11 3 14 9 3-6 8-9 14-9 9 0 16 7 16 17 0 13-10 24-30 39z"
+          />
+          <text x="32" y="34" text-anchor="middle">{{ $index + 1 }}</text>
+        </svg>
+        <div class="step__text">
+          <h3 class="step__title">{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</section>

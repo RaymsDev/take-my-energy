@@ -1,17 +1,17 @@
-@for (massage of massages; track $index) {
-  <a
-    class="massages"
-    [routerLink]="['/massage', massage.route]"
-    [attr.aria-label]="'En savoir plus sur ' + massage.title"
-  >
-    <div class="massages__content">
-      <img
-        [src]="massage.imageSrc"
-        [alt]="massage.imageAlt"
-        class="massages__content__img"
-        loading="lazy"
-      />
-      <h2 class="massages__content__title">{{ massage.title }}</h2>
-    </div>
-  </a>
-}
+<ul class="wave">
+  @for (care of cares; track care.id) {
+    <li class="wave__item">
+      <a
+        class="wave__link"
+        routerLink="/healthcare"
+        [queryParams]="{ soin: care.id }"
+      >
+        <span class="wave__photo" appReveal="clip" [revealIndex]="$index">
+          <img [src]="care.img" alt="" loading="lazy" />
+        </span>
+        <strong>{{ care.title }}</strong>
+        <span class="wave__info">{{ care.info }}</span>
+      </a>
+    </li>
+  }
+</ul>
