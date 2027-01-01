@@ -1,9 +1,11 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
+  ElementRef,
   Inject,
   OnInit,
   PLATFORM_ID,
+  ViewChild,
   DOCUMENT,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -26,6 +28,8 @@ import { HealthcareService, JsonLdService } from './services';
   providers: [JsonLdService, HealthcareService],
 })
 export class AppComponent implements OnInit {
+  @ViewChild('main') main!: ElementRef<HTMLElement>;
+
   constructor(
     private router: Router,
     @Inject(DOCUMENT) private document: Document,
@@ -45,6 +49,14 @@ export class AppComponent implements OnInit {
         this.document.defaultView?.scrollTo(0, 0);
       });
   }
+
+  /** The base href would turn the plain anchor into a link to the home page. */
+  skipToContent(event: Event): void {
+    event.preventDefault();
+    this.main.nativeElement.focus();
+    this.main.nativeElement.scrollIntoView();
+  }
+
   ngOnInit(): void {
     this.healthcareService.getJsonLDContent().subscribe((structuredData) => {
       this.jsonLdService.setStructuredData(structuredData);
