@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { SessionStepsComponent } from '../../components/session-steps/session-steps.component';
 import { SITE_CONFIG } from '../../configs';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({
   selector: 'app-session-page',
-  imports: [RouterModule],
+  imports: [SessionStepsComponent, RevealDirective],
   templateUrl: './session-page.component.html',
   styleUrl: './session-page.component.scss',
 })

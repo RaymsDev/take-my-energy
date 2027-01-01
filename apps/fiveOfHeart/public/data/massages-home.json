@@ -1,26 +1,30 @@
 [
   {
     "title": "Massage holistique",
-    "imageSrc": "assets/black_woman_massage.webp",
+    "imageSrc": "assets/holistic.webp",
     "imageAlt": "Massage holistique en cours, une personne masse les épaules d'une autre",
-    "route": "holistic-massage"
+    "route": "holistic-massage",
+    "healthcareId": 2
   },
   {
     "title": "Soin énergétique",
     "imageSrc": "assets/massage_energetic.webp",
     "imageAlt": "Massage énergétique en cours",
-    "route": "energy-therapy"
+    "route": "energy-therapy",
+    "healthcareId": 1
   },
   {
     "title": "Massage prénatal",
     "imageSrc": "assets/pregnant.webp",
     "imageAlt": "Massage pour femme enceinte en cours",
-    "route": "prenatal-massage"
+    "route": "prenatal-massage",
+    "healthcareId": 3
   },
   {
     "title": "Soin entreprise",
     "imageSrc": "assets/massage_office.webp",
     "imageAlt": "Un homme en costume se fait masser la tête",
-    "route": "head-massage"
+    "route": "head-massage",
+    "healthcareId": 10
   }
 ]

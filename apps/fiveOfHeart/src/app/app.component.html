@@ -1,6 +1,8 @@
-<a class="skip-link" href="#main-content">Aller au contenu principal</a>
+<a class="skip-link" href="#main-content" (click)="skipToContent($event)"
+  >Aller au contenu principal</a
+>
 <app-burger-menu></app-burger-menu>
-<main id="main-content">
+<main id="main-content" tabindex="-1" #main>
   <router-outlet></router-outlet>
 </main>
 <app-footer></app-footer>

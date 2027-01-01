@@ -1,51 +1,33 @@
-import { isPlatformBrowser } from '@angular/common';
-import { Component, inject, PLATFORM_ID } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { RecaptchaModule } from 'ng-recaptcha-2';
-import { SITE_CONFIG } from '../../configs';
+import { CONTACT, SITE_CONFIG } from '../../configs';
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterModule, RecaptchaModule],
+  imports: [RouterLink, RecaptchaModule],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
-  siteConfig = SITE_CONFIG;
-  socialLinks = [
+  readonly contact = CONTACT;
+  readonly siteKey = SITE_CONFIG['RECAPTCHA_SITE_KEY_TEST'];
+  readonly address = SITE_CONFIG['ADDRESS'];
+  readonly mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(this.address)}`;
+  readonly socialLinks = [
     { label: 'Facebook', url: SITE_CONFIG['FACEBOOK'] },
     { label: 'LinkedIn', url: SITE_CONFIG['LINKEDIN'] },
     { label: 'Réservation', url: SITE_CONFIG['BOOKING'] },
   ];
-  otherLinks = [
+  readonly otherLinks = [
     { label: 'Mentions légales', url: '/legal-mentions' },
     { label: 'Politique de confidentialité', url: '/privacy-policy' },
     { label: 'Politique de cookies', url: '/cookies-policy' },
   ];
-  contactDetails = {
-    address: SITE_CONFIG['ADDRESS'],
-    phone: SITE_CONFIG['PHONE'],
-    email: SITE_CONFIG['EMAIL'],
-  };
-  currentYear: number = new Date().getFullYear();
-  captchaVerified = false;
-  isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  readonly currentYear = new Date().getFullYear();
+  isVerified = false;
 
-  onCaptchaResolved(captchaResponse: string | null): void {
-    if (captchaResponse) {
-      this.captchaVerified = true;
-    }
-  }
-
-  encodeAddress(address: string): string {
-    return encodeURIComponent(address);
-  }
-
-  encodeToBase64(data: string): string {
-    return btoa(data);
-  }
-
-  decodeFromBase64(encodedData: string): string {
-    return atob(encodedData);
+  onCaptchaResolved(response: string | null): void {
+    if (response) this.isVerified = true;
   }
 }

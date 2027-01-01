@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { SITE_CONFIG } from '../../configs';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({
   selector: 'app-about-page',
-  imports: [],
+  imports: [RevealDirective],
   templateUrl: './about-page.component.html',
   styleUrl: './about-page.component.scss',
 })

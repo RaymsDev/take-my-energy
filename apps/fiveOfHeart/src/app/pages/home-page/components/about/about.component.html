@@ -1,36 +1,22 @@
-<section class="about">
-  <div class="about__bg" aria-hidden="true">
-    <img src="assets/massage_tattooed_woman.webp" alt="" />
-    <div class="about__bg__overlay"></div>
+<section class="about" aria-labelledby="about-name">
+  <div class="about__portrait" appReveal="clip">
+    <img
+      src="assets/profiles/profile_picture_sweet.webp"
+      alt="Jean-Luc Laffuge, énergéticien et magnétiseur"
+      width="400"
+      height="400"
+      loading="lazy"
+    />
   </div>
 
-  <div class="about__body">
-    <div class="about__eyebrow" aria-hidden="true">
-      <span class="about__eyebrow__line"></span>
-      <span class="about__eyebrow__text">À propos</span>
-      <span class="about__eyebrow__line"></span>
-    </div>
-
-    <div class="about__profile">
-      <img
-        src="assets/profiles/profile_picture_sweet.webp"
-        alt="Jean-Luc Laffuge, énergéticien et magnétiseur"
-        class="about__profile__img"
-      />
-    </div>
-
-    <h2 class="about__name">Jean-Luc Laffuge</h2>
-    <p class="about__role">Énergéticien &amp; Magnétiseur</p>
-
-    <p class="about__txt">
-      Agriculteur, sportif de haut niveau, père de famille. En 2020 j'ai ouvert
-      <strong>5 de Cœur</strong> pour partager ma capacité naturelle à apporter
-      bien-être et équilibre.
+  <div>
+    <p class="about__statement">
+      @for (word of statement; track $index) {
+        <span [style.--i]="$index">{{ word + ' ' }}</span>
+      }
     </p>
-
-    <a routerLink="/about" class="about__cta">
-      <span>Découvrir mon parcours</span>
-      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-    </a>
+    <h2 class="about__name" id="about-name">Jean-Luc Laffuge</h2>
+    <p class="about__role">Énergéticien et magnétiseur</p>
+    <a routerLink="/about" class="text-link">Découvrir mon parcours</a>
   </div>
 </section>

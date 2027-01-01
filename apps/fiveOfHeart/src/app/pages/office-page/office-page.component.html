@@ -1,50 +1,77 @@
-<div class="offices-page">
-  <header class="offices-hero">
-    <div class="offices-hero__bg" aria-hidden="true"></div>
-    <div class="offices-hero__content">
-      <p class="offices-hero__eyebrow">
-        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-        Lieux de consultation
-      </p>
-      <h1 class="offices-hero__title">Nos Cabinets</h1>
-      <p class="offices-hero__sub">
-        Retrouvez-nous dans des espaces dédiés au bien-être, soigneusement
-        choisis pour vous accueillir.
-      </p>
-    </div>
-  </header>
+<section class="offices">
+  <h1 class="title-xl offices__title">Où souhaitez-vous venir ?</h1>
 
-  <section class="offices-grid" aria-label="Nos lieux de consultation">
-    @for (office of offices; track $index; let idx = $index) {
-      <article class="office-card">
-        @if (office.blocks && office.blocks[0]) {
-          <div class="office-card__visual">
-            <img
-              [src]="office.blocks[0].image"
-              [alt]="office.blocks[0].alt"
-              class="office-card__img"
-              loading="lazy"
-            />
-            <div class="office-card__overlay" aria-hidden="true"></div>
-            <div class="office-card__caption">
-              <span class="office-card__num">{{ officeIndex(idx) }}</span>
-              <h2 class="office-card__title">{{ office.title }}</h2>
-              @if (office.address) {
-                <p class="office-card__address">
-                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                  {{ office.address }}
-                </p>
-              }
-            </div>
+  <app-filter
+    [offices]="places"
+    [selectedOfficeId]="selected"
+    (filter)="selected = $event"
+  ></app-filter>
+
+  <!-- Every place stays in the page for search engines; one shows at a time -->
+  @for (place of places; track place.id) {
+    <article
+      class="office"
+      [hidden]="place.id !== selected"
+      [attr.aria-labelledby]="'lieu-' + $index"
+    >
+      <div
+        class="office__photos"
+        [class.office__photos--side]="place.photoLayout === 'side'"
+        [class.office__photos--stacked]="place.photoLayout === 'stacked'"
+      >
+        @for (photo of place.photos; track photo.image) {
+          <div>
+            <img [src]="photo.image" [alt]="photo.alt" loading="lazy" />
           </div>
-
-          @if (office.blocks[0].descriptions[0]) {
-            <p class="office-card__desc">
-              {{ office.blocks[0].descriptions[0] }}
-            </p>
-          }
         }
-      </article>
-    }
-  </section>
-</div>
+      </div>
+
+      <div class="office__info">
+        <h2 class="title-m office__name" [id]="'lieu-' + $index">
+          {{ place.title }}
+        </h2>
+        @if (place.address) {
+          <p class="office__address">{{ place.address }}</p>
+        }
+        <p>{{ place.description }}</p>
+        @if (place.address) {
+          <a
+            class="text-link"
+            [href]="directionsUrl(place.address)"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Itinéraire<span class="visually-hidden">
+              vers {{ place.label }} (nouvel onglet)</span
+            ></a
+          >
+        }
+
+        <h3 class="office__count">{{ place.offer }}</h3>
+        <ul class="office__cares">
+          @for (care of place.cares; track care.id) {
+            <li class="office__care">
+              <span>{{ care.title }}</span>
+              <strong>{{ care.price }}</strong>
+              @if (care.url) {
+                <a
+                  class="office__book"
+                  [href]="care.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  (click)="onBookingClick()"
+                  >Réserver<span class="visually-hidden">
+                    {{ care.title }}, {{ place.label }} (nouvel onglet)</span
+                  ></a
+                >
+              } @else {
+                <button type="button" class="office__book" (click)="askQuote()">
+                  Devis
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    </article>
+  }
+</section>

@@ -1,25 +1,11 @@
 <div class="introduction">
-  <div class="introduction__main">
-    <p class="introduction__txt">
-      Explorez l'ensemble des soins que nous proposons, adaptés à vos besoins.
-    </p>
-    <p class="introduction__txt">
-      Pour toute question ou demande de renseignements, n'hésitez pas à nous
-      contacter. Retrouvez nos coordonnées en bas de cette page.
-    </p>
-  </div>
-
-  <aside class="introduction__note" aria-label="Information tarifaire">
-    <i
-      class="fa-solid fa-circle-info introduction__note__icon"
-      aria-hidden="true"
-    ></i>
-    <div class="introduction__note__body">
-      <p class="introduction__note__title">Tarifs enfants</p>
-      <p class="introduction__note__text">
-        Bénéficiez d'une réduction de 10 € sur l'ensemble des soins adaptés.<br />
-        Cette réduction ne s'applique pas au <em>Barrage de Feu</em>.
-      </p>
-    </div>
-  </aside>
+  <p>
+    Chaque soin a sa durée et son prix, selon le cabinet. Pour les enfants,
+    10&nbsp;€ de réduction sur les soins adaptés, sauf le barrage des brûlures.
+  </p>
+  <p>
+    Une hésitation entre deux soins ? Appelez-moi au
+    <a [href]="contact.phoneHref">{{ contact.phoneLabel }}</a
+    >.
+  </p>
 </div>

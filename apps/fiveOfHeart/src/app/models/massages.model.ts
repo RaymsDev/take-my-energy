@@ -19,4 +19,5 @@ export interface MassageHomeContent {
   imageSrc: string;
   imageAlt: string;
   route: string;
+  healthcareId: number;
 }

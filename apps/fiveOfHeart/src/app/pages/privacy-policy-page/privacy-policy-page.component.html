@@ -1,11 +1,11 @@
 <div class="privacy-policy">
-  <h2 class="privacy-policy__title">Politique de Confidentialité</h2>
+  <h1 class="privacy-policy__title">Politique de Confidentialité</h1>
   <div class="privacy-policy__content">
     @for (policy of privacyPolicy; track $index) {
-      <span class="privacy-policy__content__section">
-        <h3 class="privacy-policy__content__section__subtitle">
+      <section class="privacy-policy__content__section">
+        <h2 class="privacy-policy__content__section__subtitle">
           {{ policy.title }}
-        </h3>
+        </h2>
         @for (policy of policy.content; track $index) {
           @if (isString(policy)) {
             <p class="privacy-policy__content__section__txt">{{ policy }}</p>
@@ -20,7 +20,7 @@
             </div>
           }
         }
-      </span>
+      </section>
     }
   </div>
 </div>

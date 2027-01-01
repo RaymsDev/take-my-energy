@@ -1,20 +1,14 @@
 <div class="massage-page">
   @if (content) {
-    <header class="massage-hero">
-      <div class="massage-hero__bg" aria-hidden="true"></div>
-      <div class="massage-hero__content">
-        <p class="massage-hero__eyebrow">
-          <i class="fa-solid fa-spa" aria-hidden="true"></i>
-          Soin &amp; Bien-être
-        </p>
-        <h1 class="massage-hero__title">{{ content.title }}</h1>
-      </div>
+    <header class="massage-head">
+      <a routerLink="/healthcare" class="text-link">Tous les soins</a>
+      <h1 class="title-xl">{{ content.title }}</h1>
     </header>
 
     <div class="massage-page__body">
       @for (block of content.blocks; track $index; let i = $index) {
-        <div class="massage-block" [class.massage-block--reverse]="i % 2 === 1">
-          <div class="massage-block__media">
+        <div class="massage-block">
+          <div class="massage-block__media" [appReveal]="'clip'">
             <img
               [src]="block.image"
               [alt]="block.alt"
@@ -23,18 +17,11 @@
             />
           </div>
 
-          <div class="massage-block__content">
-            @for (
-              section of block.sections;
-              track $index;
-              let isFirst = $first
-            ) {
-              <div
-                class="massage-block__section"
-                [class.massage-block__section--first]="isFirst"
-              >
+          <div class="massage-block__content" appReveal>
+            @for (section of block.sections; track $index) {
+              <div class="massage-block__section">
                 @if (section.subtitle) {
-                  <h2 class="massage-block__section__title">
+                  <h2 class="title-m">
                     {{ section.subtitle }}
                   </h2>
                 }
@@ -45,20 +32,24 @@
         </div>
       }
 
-      <div class="massage-cta">
-        <p class="massage-cta__eyebrow">Envie d'essayer ce soin ?</p>
-        <p class="massage-cta__title">Réservez votre séance</p>
+      <div class="book-band">
+        <h2 class="title-l">Envie d'essayer ce soin ?</h2>
         <a
           [href]="bookingUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="massage-cta__btn"
+          class="cta"
           aria-label="Prendre rendez-vous en ligne (ouvre un nouvel onglet)"
         >
-          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
           Prendre rendez-vous
         </a>
       </div>
+    </div>
+  } @else if (notFound) {
+    <div class="massage-missing">
+      <h1 class="title-l">Ce soin n'existe pas</h1>
+      <p>Il a peut-être changé de nom ou d'adresse.</p>
+      <a routerLink="/healthcare" class="cta">Voir tous les soins</a>
     </div>
   }
 </div>

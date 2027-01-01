@@ -1,62 +1,44 @@
-<article class="card">
-  <div class="card__img-wrap">
-    <img
-      [src]="healthcareItem.img"
-      [alt]="healthcareItem.title"
-      class="card__img"
-      loading="lazy"
-    />
+<article class="care">
+  <div class="care__photo">
+    <img [src]="healthcareItem.img" alt="" loading="lazy" />
   </div>
 
-  <div class="card__body">
-    <h2 class="card__title">{{ healthcareItem.title }}</h2>
+  <div class="care__body">
+    <h3 class="care__title">{{ healthcareItem.title }}</h3>
+    <p class="care__meta">{{ duration }}, {{ audience }}</p>
+    <p class="care__desc">{{ healthcareItem.description }}</p>
+    @if (detailsRoute) {
+      <a class="text-link" [routerLink]="['/massage', detailsRoute]"
+        >En savoir plus<span class="visually-hidden">
+          : {{ healthcareItem.title }}</span
+        ></a
+      >
+    }
 
-    <div class="card__desc-wrap" [class.card__desc-wrap--open]="isExpanded">
-      <p class="card__desc">{{ healthcareItem.description }}</p>
-    </div>
-    <button
-      class="card__toggle"
-      (click)="toggleDescription()"
-      [attr.aria-expanded]="isExpanded"
-    >
-      {{ isExpanded ? 'Réduire' : 'Lire la suite' }}
-      <i
-        class="fa-solid"
-        [class.fa-chevron-down]="!isExpanded"
-        [class.fa-chevron-up]="isExpanded"
-        aria-hidden="true"
-      ></i>
-    </button>
-
-    <div class="card__meta">
-      <span class="card__chip">
-        <i class="fa-regular fa-clock" aria-hidden="true"></i>
-        {{ duration }}
-      </span>
-      <span class="card__chip">
-        <i class="fa-solid fa-users" aria-hidden="true"></i>
-        {{ healthcareItem.audience }}
-      </span>
-    </div>
-
-    <div class="card__pricing">
-      @if (selectedOffice) {
-        <p class="card__price--single">{{ getPrice(selectedOffice) }}</p>
-      } @else {
-        <div class="card__price-grid">
-          @for (office of getOffices(healthcareItem.products); track $index) {
-            <div class="card__price-item">
-              <span class="card__price-label">{{ office }}</span>
-              <span class="card__price-value">{{ getPrice(office) }}</span>
-            </div>
+    <ul class="care__booking">
+      @for (option of bookingOptions; track option.office) {
+        <li class="care__option">
+          <strong>{{ option.price }}</strong>
+          <span class="care__place">{{ option.place }}</span>
+          @if (option.url) {
+            <a
+              class="cta care__action"
+              [href]="option.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              (click)="onBookingClick()"
+              >Réserver<span class="visually-hidden">
+                {{ healthcareItem.title }}, {{ option.place }} (nouvel
+                onglet)</span
+              ></a
+            >
+          } @else {
+            <button type="button" class="cta care__action" (click)="askQuote()">
+              Demander un devis
+            </button>
           }
-        </div>
+        </li>
       }
-    </div>
+    </ul>
   </div>
-
-  <app-button
-    [url]="getBookingUrl(selectedOffice)"
-    label="Réserver"
-  ></app-button>
 </article>

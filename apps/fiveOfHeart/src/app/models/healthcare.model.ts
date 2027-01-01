@@ -8,8 +8,11 @@ export interface Product {
   bookingUrl: string;
 }
 
+export type HealthcareCategory = 'massage' | 'energy' | 'occasion';
+
 export interface Healthcare {
   id: number;
+  category: HealthcareCategory;
   title: string;
   description: string;
   img: string;

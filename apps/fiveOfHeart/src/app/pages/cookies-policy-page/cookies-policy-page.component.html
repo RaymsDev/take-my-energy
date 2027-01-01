@@ -1,11 +1,11 @@
 <div class="cookie__policy">
-  <h2 class="cookie__policy__title">Politique de cookies</h2>
+  <h1 class="cookie__policy__title">Politique de cookies</h1>
   <div class="cookie__policy__content">
     @for (cookie of cookiePolicy; track $index) {
-      <span class="cookie__policy__content__section">
-        <h3 class="cookie__policy__content__section__subtitle">
+      <section class="cookie__policy__content__section">
+        <h2 class="cookie__policy__content__section__subtitle">
           {{ cookie.title }}
-        </h3>
+        </h2>
         @for (cookie of cookie.content; track $index) {
           @if (isString(cookie)) {
             <p class="cookie__policy__content__section__txt">{{ cookie }}</p>
@@ -20,7 +20,7 @@
             </div>
           }
         }
-      </span>
+      </section>
     }
   </div>
 </div>

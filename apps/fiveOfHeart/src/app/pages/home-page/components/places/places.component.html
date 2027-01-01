@@ -1,0 +1,24 @@
+<section class="places">
+  <div class="section-head">
+    <h2 class="title-l" appReveal>Trois cabinets autour de Dijon</h2>
+    <a routerLink="/office" class="text-link">Voir les cabinets</a>
+  </div>
+
+  <ul class="places__list">
+    @for (place of places; track place.key) {
+      <li>
+        <a
+          class="places__link"
+          routerLink="/office"
+          [queryParams]="{ lieu: place.key }"
+        >
+          <span class="places__photo" appReveal="clip" [revealIndex]="$index">
+            <img [src]="place.image" alt="" loading="lazy" />
+          </span>
+          <strong>{{ place.name }}</strong>
+          <span class="places__address">{{ place.address }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</section>

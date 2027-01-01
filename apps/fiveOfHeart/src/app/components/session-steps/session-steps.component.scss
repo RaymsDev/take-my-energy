@@ -1,0 +1,145 @@
+.steps {
+  padding: clamp(64px, 8vw, 128px) var(--edge);
+  overflow: clip;
+  background: var(--c-bg-alt);
+
+  &__title {
+    max-width: 14em;
+    margin: 0 auto clamp(40px, 5vw, 72px);
+    text-align: center;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px clamp(24px, 4vw, 64px);
+    max-width: 1140px;
+    margin: 0 auto;
+    list-style: none;
+  }
+}
+
+.step {
+  text-align: center;
+
+  &:nth-child(1) {
+    --dx: 120%;
+    --dy: 90%;
+
+    grid-area: 1 / 1;
+  }
+
+  &:nth-child(2) {
+    --dx: -120%;
+    --dy: 90%;
+
+    grid-area: 1 / 3;
+  }
+
+  &:nth-child(3) {
+    grid-area: 2 / 2;
+  }
+
+  &:nth-child(4) {
+    --dx: 120%;
+    --dy: -90%;
+
+    grid-area: 3 / 1;
+  }
+
+  &:nth-child(5) {
+    --dx: -120%;
+    --dy: -90%;
+
+    grid-area: 3 / 3;
+  }
+
+  &__heart {
+    display: block;
+    width: 92px;
+    margin: 0 auto 16px;
+    fill: var(--c-cta);
+
+    text {
+      fill: #fff;
+      font-size: 24px;
+      font-weight: 600;
+    }
+  }
+
+  &__title {
+    margin-bottom: 8px;
+    font-size: 25px;
+    line-height: 1.15;
+  }
+
+  p {
+    max-width: 20em;
+    margin: 0 auto;
+    color: var(--c-text-secondary);
+    font-size: 18px;
+  }
+}
+
+/* The hearts are dealt from the middle of the card to their place */
+.steps__list[data-reveal] {
+  .step {
+    transition: translate 0.9s var(--ease-out) calc(var(--i) * 110ms);
+
+    &__heart {
+      transition:
+        scale 0.9s var(--ease-spring) calc(var(--i) * 110ms),
+        rotate 0.9s var(--ease-out) calc(var(--i) * 110ms);
+    }
+
+    &__text {
+      transition: opacity 0.6s ease calc(450ms + var(--i) * 110ms);
+    }
+  }
+
+  &:not(.revealed) .step {
+    translate: var(--dx, 0) var(--dy, 0);
+
+    &__heart {
+      scale: 0;
+      rotate: -40deg;
+    }
+
+    &__text {
+      opacity: 0;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .steps {
+    &__title {
+      margin-left: 0;
+      text-align: left;
+    }
+
+    &__list {
+      display: block;
+    }
+  }
+
+  .step {
+    --dx: 0 !important;
+    --dy: 24px !important;
+
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 18px;
+    padding: 12px 0;
+    text-align: left;
+
+    &__heart {
+      width: 60px;
+      margin: 0;
+    }
+
+    p {
+      max-width: none;
+    }
+  }
+}

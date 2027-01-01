@@ -1,84 +1,57 @@
-<footer class="footer">
-  <div class="footer__content">
-    <div class="footer__logo">
-      <img src="assets/logo.webp" alt="Logo de Jean-Luc Laffuge" />
-      <h3 class="footer__title">Cinq de cœur</h3>
-    </div>
+<footer class="footer" id="contact" tabindex="-1">
+  <div class="footer__main">
+    <div class="footer__contact" aria-live="polite">
+      <h2 class="footer__heading">Une question ? Écrivez-moi</h2>
 
-    <div class="footer__content__captcha">
-      @if (!captchaVerified && isBrowser) {
-        <h4 class="footer__subtitle">Contact</h4>
-        <p class="footer__captcha-hint">
-          Vérification requise pour afficher les coordonnées
+      @if (isVerified) {
+        <a class="footer__mail" [href]="contact.emailHref">{{
+          contact.email
+        }}</a>
+        <p class="footer__details">
+          <a [href]="contact.phoneHref">{{ contact.phoneLabel }}</a>
+          <a [href]="mapsUrl" target="_blank" rel="noopener noreferrer"
+            >{{ address
+            }}<span class="visually-hidden"> (nouvel onglet)</span></a
+          >
         </p>
-        <re-captcha
-          [siteKey]="siteConfig['RECAPTCHA_SITE_KEY_TEST']"
-          (resolved)="onCaptchaResolved($event)"
-          theme="dark"
-        >
-        </re-captcha>
-      }
-
-      @if (captchaVerified) {
-        <div class="footer__contact">
-          <h4 class="footer__subtitle">Contact</h4>
-          <a
-            class="footer__text"
-            [href]="
-              'https://www.google.com/maps/search/' +
-              encodeAddress(contactDetails.address)
-            "
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {{ contactDetails.address }}
-          </a>
-          <a
-            class="footer__text"
-            [href]="'tel:' + decodeFromBase64(contactDetails.phone)"
-          >
-            {{ decodeFromBase64(contactDetails.phone) }}
-          </a>
-          <a
-            class="footer__text"
-            [href]="'mailto:' + decodeFromBase64(contactDetails.email)"
-          >
-            {{ decodeFromBase64(contactDetails.email) }}
-          </a>
-        </div>
+      } @else {
+        <p class="footer__hint">
+          Cochez la case pour afficher mon mail et mon téléphone.
+        </p>
+        <!-- Google's script only loads once the visitor gets here -->
+        @defer (on viewport) {
+          <re-captcha
+            class="footer__captcha"
+            [siteKey]="siteKey"
+            (resolved)="onCaptchaResolved($event)"
+          ></re-captcha>
+        } @placeholder {
+          <div class="footer__captcha"></div>
+        }
       }
     </div>
 
-    <div class="footer__links">
-      <div class="footer__links-group">
-        <h4 class="footer__subtitle">Social</h4>
-        <ul>
-          @for (socialLink of socialLinks; track $index) {
-            <li class="footer__links-item social">
-              <a
-                [href]="socialLink.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                >{{ socialLink.label }}</a
-              >
-            </li>
-          }
-        </ul>
-      </div>
-      <div class="footer__links-group">
-        <h4 class="footer__subtitle">Réglementations</h4>
-        <ul>
-          @for (otherLink of otherLinks; track $index) {
-            <li class="footer__links-item">
-              <a [routerLink]="otherLink.url">{{ otherLink.label }}</a>
-            </li>
-          }
-        </ul>
-      </div>
-    </div>
+    <ul class="footer__list" aria-label="Me suivre et réserver">
+      @for (link of socialLinks; track link.url) {
+        <li>
+          <a [href]="link.url" target="_blank" rel="noopener noreferrer"
+            >{{ link.label
+            }}<span class="visually-hidden"> (nouvel onglet)</span></a
+          >
+        </li>
+      }
+    </ul>
+
+    <ul class="footer__list" aria-label="Informations légales">
+      @for (link of otherLinks; track link.url) {
+        <li>
+          <a [routerLink]="link.url">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
   </div>
-  <hr />
-  <div class="footer__credits">
-    <p>© {{ currentYear }} Jean-Luc Laffuge - Tous droits réservés.</p>
-  </div>
+
+  <p class="footer__credits">
+    © {{ currentYear }} Jean-Luc Laffuge - Tous droits réservés.
+  </p>
 </footer>

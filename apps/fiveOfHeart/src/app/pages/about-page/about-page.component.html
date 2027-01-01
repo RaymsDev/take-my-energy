@@ -1,49 +1,29 @@
 <div class="about-page">
   <header class="about-hero">
-    <div class="about-hero__bg" aria-hidden="true"></div>
-    <div class="about-hero__content">
-      <div class="about-hero__profile">
-        <img
-          src="assets/profiles/profile_picture_sweet.webp"
-          alt="Jean-Luc Laffuge, énergéticien et magnétiseur"
-          class="about-hero__profile__img"
-        />
-      </div>
-      <div class="about-hero__intro">
-        <p class="about-hero__intro__eyebrow">Énergéticien &amp; Magnétiseur</p>
-        <h1 class="about-hero__intro__name">Jean-Luc Laffuge</h1>
-        <p class="about-hero__intro__tagline">
-          Du terrain agricole aux soins énergétiques - une vie guidée par le
-          dépassement de soi.
-        </p>
-      </div>
+    <div>
+      <h1 class="title-xl">Jean-Luc Laffuge</h1>
+      <p class="about-hero__role">Énergéticien et magnétiseur</p>
+      <p class="about-hero__tagline">
+        Du terrain agricole aux soins énergétiques - une vie guidée par le
+        dépassement de soi.
+      </p>
+    </div>
+    <div class="about-hero__portrait">
+      <img
+        src="assets/profiles/profile_picture_sweet.webp"
+        alt="Jean-Luc Laffuge, énergéticien et magnétiseur"
+        width="400"
+        height="400"
+      />
     </div>
   </header>
 
-  <div class="about-stats">
-    <div class="about-stats__item">
-      <span class="about-stats__item__number">36</span>
-      <span class="about-stats__item__label">ans dans l'agriculture</span>
-    </div>
-    <div class="about-stats__item">
-      <span class="about-stats__item__number">4×</span>
-      <span class="about-stats__item__label">Diagonale des Fous</span>
-    </div>
-    <div class="about-stats__item">
-      <span class="about-stats__item__number">2020</span>
-      <span class="about-stats__item__label">Lancement de 5 de Cœur</span>
-    </div>
-    <div class="about-stats__item">
-      <span class="about-stats__item__number">∞</span>
-      <span class="about-stats__item__label">Séances de bien-être</span>
-    </div>
-  </div>
-
   <div class="about-page__body">
     <section class="about-section">
-      <div class="about-section__label" aria-hidden="true">01</div>
-      <div class="about-section__content">
-        <h2 class="about-section__title">Un Parcours Marqué par le Sport</h2>
+      <h2 class="title-l about-section__title" appReveal>
+        Un parcours marqué par le sport
+      </h2>
+      <div class="about-section__content" appReveal [revealIndex]="1">
         <p class="about-section__txt">
           Le sport a toujours occupé une place centrale dans ma vie. Après avoir
           été joueur, entraîneur et dirigeant de football, j'ai découvert à 45
@@ -58,20 +38,17 @@
         </p>
         <ul class="about-section__achievements">
           <li>
-            <i class="fa-solid fa-mountain" aria-hidden="true"></i>
             <span
               >4 participations à la <strong>Diagonale des Fous</strong> à La
               Réunion</span
             >
           </li>
           <li>
-            <i class="fa-solid fa-person-running" aria-hidden="true"></i>
             <span
               >2 participations aux <strong>Templiers</strong> en Ardèche</span
             >
           </li>
           <li>
-            <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>
             <span
               >1 participation à l'<strong
                 >Infernal Trail des Vosges</strong
@@ -82,13 +59,14 @@
       </div>
     </section>
 
-    <section class="about-section about-section--alt">
-      <div class="about-section__label" aria-hidden="true">02</div>
-      <div class="about-section__content">
-        <h2 class="about-section__title">Un Nouveau Chapitre</h2>
+    <section class="about-section">
+      <h2 class="title-l about-section__title" appReveal>
+        Un nouveau chapitre
+      </h2>
+      <div class="about-section__content" appReveal [revealIndex]="1">
         <p class="about-section__txt">
-          En 2019, après une carrière dans l'agriculture, j'ai décidé de suivre
-          une formation en soins énergétiques. Ce fut une révélation : j'ai
+          En 2019, après 36 ans dans l'agriculture, j'ai décidé de suivre une
+          formation en soins énergétiques. Ce fut une révélation : j'ai
           découvert une capacité naturelle à apporter du bien-être aux autres.
         </p>
         <p class="about-section__txt">
@@ -96,17 +74,30 @@
           <strong>"5 de Cœur"</strong>, marquant un tournant décisif dans ma
           vie.
         </p>
-        <blockquote class="about-section__quote">
-          "Chaque soin est une invitation à retrouver l'équilibre entre le corps
-          et l'esprit."
-        </blockquote>
       </div>
     </section>
 
+    <figure class="about-quote">
+      <div class="about-quote__photo" appReveal="clip">
+        <img
+          src="assets/candle.webp"
+          alt=""
+          width="1024"
+          height="370"
+          loading="lazy"
+        />
+      </div>
+      <blockquote appReveal>
+        "Chaque soin est une invitation à retrouver l'équilibre entre le corps
+        et l'esprit."
+      </blockquote>
+    </figure>
+
     <section class="about-section">
-      <div class="about-section__label" aria-hidden="true">03</div>
-      <div class="about-section__content">
-        <h2 class="about-section__title">Ma Mission Aujourd'hui</h2>
+      <h2 class="title-l about-section__title" appReveal>
+        Ma mission aujourd'hui
+      </h2>
+      <div class="about-section__content" appReveal [revealIndex]="1">
         <p class="about-section__txt">
           Depuis le lancement de mon cabinet, j'ai enrichi mes compétences en me
           formant aux massages holistiques et aux techniques de relaxation.
@@ -120,10 +111,9 @@
       </div>
     </section>
 
-    <section class="about-section about-section--alt">
-      <div class="about-section__label" aria-hidden="true">04</div>
-      <div class="about-section__content">
-        <h2 class="about-section__title">Mes Remerciements</h2>
+    <section class="about-section">
+      <h2 class="title-l about-section__title" appReveal>Mes remerciements</h2>
+      <div class="about-section__content" appReveal [revealIndex]="1">
         <ul class="about-section__thanks">
           <li>À ma famille, pour leur soutien indéfectible.</li>
           <li>
@@ -151,27 +141,23 @@
       </div>
     </section>
 
-    <div class="about-page__social">
-      <p class="about-page__social__cta">
-        Suivez mon actualité &amp; laissez un avis
-      </p>
-      <div class="about-page__social__links">
+    <div class="book-band">
+      <h2 class="title-l">Suivez mon actualité &amp; laissez un avis</h2>
+      <div class="about-page__links">
         <a
           [href]="facebookUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="about-page__social__btn about-page__social__btn--fb"
+          class="cta"
         >
-          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
           Facebook
         </a>
         <a
           [href]="googleUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="about-page__social__btn about-page__social__btn--google"
+          class="cta cta--light"
         >
-          <i class="fa-brands fa-google" aria-hidden="true"></i>
           Avis Google
         </a>
       </div>
