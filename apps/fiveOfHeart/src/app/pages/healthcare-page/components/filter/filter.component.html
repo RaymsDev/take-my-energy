@@ -1,19 +1,19 @@
-<div class="filter" role="group" aria-label="Filtrer les soins par cabinet">
-  <button
-    class="filter__btn"
-    [class.selected]="selectedOfficeId === emptyOfficeId"
-    (click)="onFilter(emptyOfficeId)"
+<div class="filter">
+  <div
+    class="filter__track"
+    role="group"
+    aria-label="Filtrer les soins par lieu"
+    appSlidingPill="[aria-pressed='true']"
   >
-    <i class="fa-solid fa-list" aria-hidden="true"></i>
-    Tous les cabinets
-  </button>
-  @for (office of offices; track $index) {
-    <button
-      class="filter__btn"
-      [class.selected]="selectedOfficeId === office.id"
-      (click)="onFilter(office.id)"
-    >
-      {{ office.id }}
-    </button>
-  }
+    @for (office of offices; track office.id) {
+      <button
+        type="button"
+        class="filter__btn"
+        [attr.aria-pressed]="selectedOfficeId === office.id"
+        (click)="filter.emit(office.id)"
+      >
+        {{ office.label }}
+      </button>
+    }
+  </div>
 </div>

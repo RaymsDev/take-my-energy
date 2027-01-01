@@ -1,8 +1,52 @@
-<section class="healthcare-container">
-  @for (item of healthcareItems; track $index) {
-    <app-card
-      [healthcareItem]="item"
-      [selectedOffice]="selectedOffice"
-    ></app-card>
-  }
-</section>
+<div class="menu">
+  <div class="menu__list" appSlidingPill=".row--selected">
+    @for (group of groups; track group.category) {
+      <h2 class="menu__group">{{ group.title }}</h2>
+      <ul>
+        @for (item of group.items; track item.id) {
+          <li>
+            <button
+              type="button"
+              class="row"
+              [id]="'soin-' + item.id"
+              [class.row--selected]="item.id === selected?.id"
+              [class.row--open]="item.id === openId"
+              [attr.aria-pressed]="isNarrow ? null : item.id === selected?.id"
+              [attr.aria-expanded]="isNarrow ? item.id === openId : null"
+              (click)="select(item)"
+            >
+              <img [src]="item.img" alt="" loading="lazy" />
+              <strong>{{ item.title }}</strong>
+              <span class="row__duration">{{ duration(item) }}</span>
+              <span class="row__price">{{ price(item) }}</span>
+            </button>
+
+            <div
+              class="menu__inline"
+              [class.menu__inline--open]="item.id === openId"
+              [attr.inert]="item.id === openId ? null : ''"
+            >
+              <div>
+                <app-card
+                  [healthcareItem]="item"
+                  [selectedOffice]="selectedOffice"
+                  [detailsRoute]="detailsRoutes[item.id]"
+                ></app-card>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <div class="menu__detail" aria-live="polite">
+    @for (item of selected ? [selected] : []; track item.id) {
+      <app-card
+        [healthcareItem]="item"
+        [selectedOffice]="selectedOffice"
+        [detailsRoute]="detailsRoutes[item.id]"
+      ></app-card>
+    }
+  </div>
+</div>

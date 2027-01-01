@@ -1,106 +1,90 @@
-import { Component, OnInit } from '@angular/core';
 import {
-  HealthAndBeautyBusiness,
-  Offer,
-  OfferCatalog,
-  WithContext,
-} from 'schema-dts';
+  afterNextRender,
+  ChangeDetectorRef,
+  Component,
+  inject,
+  Injector,
+  ViewChild,
+} from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { forkJoin } from 'rxjs';
+import { OFFICE_NAMES } from '../../configs';
 import { Healthcare } from '../../models/healthcare.model';
 import { HealthcareService } from '../../services/healthcare.service';
+import { MassageHomeService } from '../../services/massages-home.service';
 import { FilterComponent } from './components/filter/filter.component';
-import { IntroductionComponent } from './components/introduction/introduction.component';
 import { ListComponent } from './components/list/list.component';
 
 @Component({
   selector: 'app-healthcare-page',
-  imports: [ListComponent, IntroductionComponent, FilterComponent],
+  imports: [ListComponent, FilterComponent],
   templateUrl: './healthcare-page.component.html',
   styleUrls: ['./healthcare-page.component.scss'],
-  providers: [HealthcareService],
+  providers: [HealthcareService, MassageHomeService],
 })
-export class HealthcarePageComponent implements OnInit {
+export class HealthcarePageComponent {
+  private readonly route = inject(ActivatedRoute);
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly injector = inject(Injector);
+
   healthcareData: Healthcare[] = [];
   filteredHealthcareData: Healthcare[] = [];
+  /** Dedicated page of a care, by care id. */
+  detailsRoutes: Record<number, string> = {};
   selectedOffice = '';
 
   readonly offices = [
-    {
-      id: 'Saint Léger Triey',
-      label: 'Cabinet de Saint Léger Triey',
-      address: '7 rue haute, 21270 Saint-Léger-Triey',
-    },
-    {
-      id: 'Marsannay-la-Côte',
-      label: 'GKowork - Marsannay-la-Côte',
-      address: '10 Rue Louis Lumière, 21160 Marsannay-la-Côte',
-    },
-    {
-      id: 'Chez Socha',
-      label: 'Cabinet de Saint Apollinaire, Chez Socha',
-      address: '236 Rue des Clairs Logis, 21850 Saint-Apollinaire',
-    },
-    { id: 'Entreprise', label: 'Dans vos locaux' },
+    { id: '', label: 'Tous les lieux' },
+    ...Object.entries(OFFICE_NAMES).map(([id, label]) => ({ id, label })),
   ];
-  healthcareService: WithContext<HealthAndBeautyBusiness> | undefined;
 
-  constructor(private _healthcareService: HealthcareService) {}
-  private isOffer(item: unknown): item is Offer {
-    return !!item && (item as Offer)?.['@type'] === 'Offer';
-  }
+  @ViewChild(ListComponent) list!: ListComponent;
 
-  ngOnInit(): void {
-    this._healthcareService
-      .getHealthcareContent()
-      .subscribe((data: Healthcare[]) => {
-        this.healthcareData = data;
-        this.filteredHealthcareData = this.getFilteredHealthcareData('');
+  constructor() {
+    forkJoin([
+      inject(HealthcareService).getHealthcareContent(),
+      inject(MassageHomeService).getMassageHomeContent(),
+    ]).subscribe(([cares, pages]) => {
+      this.healthcareData = cares;
+      this.filteredHealthcareData = cares;
+      this.detailsRoutes = Object.fromEntries(
+        pages.map(({ healthcareId, route }) => [healthcareId, route]),
+      );
+      this.changeDetector.markForCheck();
+
+      // The page is prerendered without query params: apply them once hydrated.
+      afterNextRender(() => this.applyQueryParams(), {
+        injector: this.injector,
       });
+    });
   }
 
-  isHealthAndBeautyBusiness(item: unknown): item is HealthAndBeautyBusiness {
-    return (
-      !!item &&
-      typeof item === 'object' &&
-      (item as any)?.['@type'] === 'HealthAndBeautyBusiness'
+  filterByOffice(office: string): void {
+    this.selectedOffice = office;
+    this.filteredHealthcareData = this.healthcareData.filter(
+      ({ products }) => !office || products[office],
     );
   }
 
-  hasOfferCatalog(item: unknown): item is OfferCatalog {
-    return !!item && (item as OfferCatalog)?.['@type'] === 'OfferCatalog';
+  get resultLabel(): string {
+    const count = this.filteredHealthcareData.length;
+    return `${count} soin${count > 1 ? 's' : ''} proposé${count > 1 ? 's' : ''}`;
   }
 
-  get offers(): Offer[] {
-    return this.isHealthAndBeautyBusiness(this.healthcareService) &&
-      this.hasOfferCatalog((this.healthcareService as any).hasOfferCatalog)
-      ? (
-          ((this.healthcareService as any).hasOfferCatalog as any)
-            .itemListElement as Offer[]
-        )?.filter(this.isOffer)
-      : [];
-  }
+  private applyQueryParams(): void {
+    const params = this.route.snapshot.queryParamMap;
+    const office = params.get('cabinet') ?? '';
+    const care = Number(params.get('soin'));
 
-  filterByOffice(officeId: string): void {
-    this.selectedOffice = officeId;
-    this.filteredHealthcareData = this.getFilteredHealthcareData(officeId);
-  }
-
-  getFilteredHealthcareData(office: string): Healthcare[] {
-    if (office) {
-      return this.healthcareData.filter((item) => item.products[office]);
+    if (OFFICE_NAMES[office]) this.filterByOffice(office);
+    if (care) {
+      this.list.show(care);
+      if (window.innerWidth <= 900) {
+        document
+          .getElementById(`soin-${care}`)
+          ?.scrollIntoView({ block: 'start' });
+      }
     }
-    return this.healthcareData;
-  }
-
-  get selectedOfficeLabel(): string {
-    return (
-      this.offices.find((office) => office.id === this.selectedOffice)?.label ||
-      ''
-    );
-  }
-  get selectedOfficeAdress(): string {
-    return (
-      this.offices.find((office) => office.id === this.selectedOffice)
-        ?.address || ''
-    );
+    this.changeDetector.markForCheck();
   }
 }
