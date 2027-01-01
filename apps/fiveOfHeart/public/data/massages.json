@@ -130,5 +130,38 @@
         ]
       }
     ]
+  },
+  "coupeur-de-feu": {
+    "title": "Coupeur de feu : le barrage des brûlures",
+    "blocks": [
+      {
+        "image": "assets/burn.webp",
+        "alt": "Deux mains tendues au-dessus d'un feu de bois",
+        "sections": [
+          {
+            "subtitle": "Qu'est-ce qu'un coupeur de feu ?",
+            "text": "Le coupeur de feu, aussi appelé barreur de feu, est une personne à qui la tradition attribue le don d'apaiser la sensation de brûlure. Ce soin ancestral porte aussi le nom de barrage des brûlures."
+          },
+          {
+            "subtitle": "Pour qui ?",
+            "text": "Pour les adultes et les enfants, après un petit accident du quotidien qui laisse une sensation de chaleur ou de brûlure."
+          }
+        ]
+      },
+      {
+        "image": "assets/massage_energetic.webp",
+        "alt": "Une personne allongée, détendue, pendant un soin énergétique",
+        "sections": [
+          {
+            "subtitle": "La séance en cabinet",
+            "text": "Le soin dure 30 minutes, à Saint-Léger-Triey ou à Marsannay-la-Côte. Il commence par un échange : ce qui s'est passé, et ce que vous ressentez aujourd'hui."
+          },
+          {
+            "subtitle": "En complément de la médecine",
+            "text": "Ce soin ne remplace ni les premiers secours, ni l'avis d'un médecin. Face à une brûlure récente, refroidissez d'abord la peau sous l'eau tempérée. Si elle est profonde, étendue, située au visage ou aux mains, ou si elle touche un jeune enfant, appelez le 15 ou le 112."
+          }
+        ]
+      }
+    ]
   }
 }

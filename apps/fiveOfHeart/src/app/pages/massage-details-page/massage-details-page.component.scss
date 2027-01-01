@@ -5,6 +5,11 @@
     max-width: 14em;
     margin-top: 4px;
   }
+
+  &__facts {
+    margin-top: 16px;
+    font-size: 19px;
+  }
 }
 
 .massage-block {
@@ -42,6 +47,19 @@
       font-size: 19px;
       line-height: 1.55;
     }
+  }
+}
+
+.massage-others {
+  padding: 0 var(--edge) clamp(56px, 8vw, 120px);
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 36px;
+    margin-top: 12px;
+    font-size: 19px;
+    list-style: none;
   }
 }
 

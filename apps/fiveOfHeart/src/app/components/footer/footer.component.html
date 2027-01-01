@@ -42,7 +42,7 @@
       }
     </ul>
 
-    <ul class="footer__list" aria-label="Informations légales">
+    <ul class="footer__list" aria-label="Informations">
       @for (link of otherLinks; track link.url) {
         <li>
           <a [routerLink]="link.url">{{ link.label }}</a>

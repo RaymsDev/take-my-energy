@@ -56,6 +56,13 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     label: 'Micro-massage crânien en entreprise',
     careId: 10,
   },
+  'massage/coupeur-de-feu': {
+    title: 'Coupeur de feu près de Dijon | Cinq de Cœur',
+    description:
+      'Jean-Luc Laffuge, coupeur de feu, pratique le barrage des brûlures à Saint-Léger-Triey et Marsannay-la-Côte. Déroulement, durée, tarif et précautions.',
+    label: 'Coupeur de feu',
+    careId: 4,
+  },
   office: {
     title: 'Trois cabinets autour de Dijon | Cinq de Cœur',
     description:

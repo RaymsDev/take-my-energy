@@ -20,6 +20,7 @@ export class FooterComponent {
     { label: 'Réservation', url: SITE_CONFIG['BOOKING'] },
   ];
   readonly otherLinks = [
+    { label: 'Comment se passe une séance', url: '/session' },
     { label: 'Mentions légales', url: '/legal-mentions' },
     { label: 'Politique de confidentialité', url: '/privacy-policy' },
     { label: 'Politique de cookies', url: '/cookies-policy' },

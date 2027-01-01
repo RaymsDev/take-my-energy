@@ -2,3 +2,4 @@
 /massage/holistic-massage
 /massage/prenatal-massage
 /massage/head-massage
+/massage/coupeur-de-feu

@@ -3,6 +3,9 @@
     <header class="massage-head">
       <a routerLink="/healthcare" class="text-link">Tous les soins</a>
       <h1 class="title-xl">{{ content.title }}</h1>
+      @if (facts) {
+        <p class="massage-head__facts">{{ facts }}</p>
+      }
     </header>
 
     <div class="massage-page__body">
@@ -32,17 +35,22 @@
         </div>
       }
 
+      <nav class="massage-others" aria-labelledby="autres-soins">
+        <h2 class="title-m" id="autres-soins">Découvrir aussi</h2>
+        <ul>
+          @for (page of otherPages; track page.url) {
+            <li>
+              <a class="text-link" [routerLink]="page.url">{{ page.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
       <div class="book-band">
         <h2 class="title-l">Envie d'essayer ce soin ?</h2>
-        <a
-          [href]="bookingUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="cta"
-          aria-label="Prendre rendez-vous en ligne (ouvre un nouvel onglet)"
+        <a routerLink="/healthcare" [queryParams]="{ soin: careId }" class="cta"
+          >Voir les prix et réserver</a
         >
-          Prendre rendez-vous
-        </a>
       </div>
     </div>
   } @else if (notFound) {
