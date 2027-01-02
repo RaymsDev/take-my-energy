@@ -19,7 +19,7 @@
     "test": "nx run-many --target=test",
     "test:front": "nx test fiveOfHeart",
     "test:api": "nx test api",
-    "test:dto": "nx test shared-dto",
+    "test:dto": "nx test dto",
     "test:http": "httpyac run requests/*.http --env dev --all",
     "serve:ssr:fiveOfHeart": "node dist/five-of-heart/server/server.mjs",
     "lint:prettier": "prettier --check .",

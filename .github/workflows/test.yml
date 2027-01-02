@@ -25,7 +25,7 @@ jobs:
         run: npm ci
 
       - name: Jest tests (api + dto)
-        run: npm exec nx run-many -- --target=test --projects=api,shared-dto --ci
+        run: npm exec nx run-many -- --target=test --projects=api,dto --ci
 
       - name: Angular tests (Karma headless)
         run: npm exec nx test fiveOfHeart -- --browsers=ChromeHeadless --watch=false
