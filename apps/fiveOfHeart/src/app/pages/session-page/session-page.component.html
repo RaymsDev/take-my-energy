@@ -29,8 +29,8 @@
 
   <dl class="session-info">
     <div>
-      <dt>Durée</dt>
-      <dd>1h à 1h30</dd>
+      <dt>Durée du soin</dt>
+      <dd>{{ duration }}</dd>
     </div>
     <div>
       <dt>Cadre</dt>
@@ -82,6 +82,22 @@
         </p>
       </div>
     </section>
+
+    @if (questions.length) {
+      <section class="session-block" id="faq">
+        <h2 class="title-l" appReveal>Questions fréquentes</h2>
+        <div class="faq">
+          @for (item of questions; track item.question) {
+            <details class="faq__item">
+              <summary>
+                <h3>{{ item.question }}</h3>
+              </summary>
+              <p>{{ item.answer }}</p>
+            </details>
+          }
+        </div>
+      </section>
+    }
 
     <div class="book-band">
       <h2 class="title-l">Prêt(e) à vivre votre première séance ?</h2>

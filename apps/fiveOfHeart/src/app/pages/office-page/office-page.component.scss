@@ -1,8 +1,10 @@
 .offices {
   padding: clamp(24px, 2.6vw, 40px) var(--edge) clamp(64px, 8vw, 128px);
 
-  &__title {
-    margin-bottom: 22px;
+  &__note {
+    margin: 10px 0 22px;
+    color: var(--c-text-secondary);
+    font-size: 17px;
   }
 }
 

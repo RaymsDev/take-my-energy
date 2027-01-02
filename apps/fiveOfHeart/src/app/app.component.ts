@@ -3,7 +3,6 @@ import {
   Component,
   ElementRef,
   Inject,
-  OnInit,
   PLATFORM_ID,
   ViewChild,
   DOCUMENT,
@@ -13,7 +12,8 @@ import { NgxGoogleAnalyticsModule } from '@hakimio/ngx-google-analytics';
 import { filter } from 'rxjs';
 import { BurgerMenuComponent } from './components/burger-menu/burger-menu.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { HealthcareService, JsonLdService } from './services';
+import { toSeoPath } from './configs';
+import { SeoService } from './services';
 
 @Component({
   selector: 'app-root',
@@ -25,28 +25,23 @@ import { HealthcareService, JsonLdService } from './services';
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
-  providers: [JsonLdService, HealthcareService],
 })
-export class AppComponent implements OnInit {
+export class AppComponent {
   @ViewChild('main') main!: ElementRef<HTMLElement>;
 
   constructor(
     private router: Router,
     @Inject(DOCUMENT) private document: Document,
     @Inject(PLATFORM_ID) private platformId: Object,
-    private jsonLdService: JsonLdService,
-    private healthcareService: HealthcareService,
+    private seoService: SeoService,
   ) {
     this.router.events
-      .pipe(
-        filter(
-          (event) =>
-            isPlatformBrowser(this.platformId) &&
-            event instanceof NavigationEnd,
-        ),
-      )
-      .subscribe(() => {
-        this.document.defaultView?.scrollTo(0, 0);
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(({ urlAfterRedirects }) => {
+        this.seoService.setPage(toSeoPath(urlAfterRedirects));
+        if (isPlatformBrowser(this.platformId)) {
+          this.document.defaultView?.scrollTo(0, 0);
+        }
       });
   }
 
@@ -55,11 +50,5 @@ export class AppComponent implements OnInit {
     event.preventDefault();
     this.main.nativeElement.focus();
     this.main.nativeElement.scrollIntoView();
-  }
-
-  ngOnInit(): void {
-    this.healthcareService.getJsonLDContent().subscribe((structuredData) => {
-      this.jsonLdService.setStructuredData(structuredData);
-    });
   }
 }

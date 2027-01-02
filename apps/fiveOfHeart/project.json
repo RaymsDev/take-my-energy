@@ -32,7 +32,10 @@
         "styles": ["apps/fiveOfHeart/src/styles.scss"],
         "scripts": [],
         "server": "apps/fiveOfHeart/src/main.server.ts",
-        "prerender": true,
+        "prerender": {
+          "discoverRoutes": true,
+          "routesFile": "apps/fiveOfHeart/prerender-routes.txt"
+        },
         "ssr": {
           "entry": "apps/fiveOfHeart/server.ts"
         }

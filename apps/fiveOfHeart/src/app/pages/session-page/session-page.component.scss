@@ -52,6 +52,65 @@
   }
 }
 
+.faq {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  interpolate-size: allow-keywords;
+
+  &__item {
+    border-radius: var(--radius);
+    background: var(--c-bg-alt);
+
+    &::details-content {
+      height: 0;
+      overflow: hidden;
+      transition:
+        height 0.5s var(--ease-out),
+        content-visibility 0.5s allow-discrete;
+    }
+
+    &[open]::details-content {
+      height: auto;
+    }
+
+    p {
+      padding: 0 24px 22px;
+    }
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 24px;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '+';
+      font-size: 28px;
+      line-height: 1;
+      transition: rotate 0.4s var(--ease-out);
+    }
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  [open] > summary::after {
+    rotate: 45deg;
+  }
+}
+
 @media (max-width: 768px) {
   .session-info {
     grid-template-columns: 1fr 1fr;

@@ -26,5 +26,12 @@
     "imageAlt": "Un homme en costume se fait masser la tête",
     "route": "head-massage",
     "healthcareId": 10
+  },
+  {
+    "title": "Coupeur de feu",
+    "imageSrc": "assets/burn.webp",
+    "imageAlt": "Deux mains tendues au-dessus d'un feu de bois",
+    "route": "coupeur-de-feu",
+    "healthcareId": 4
   }
 ]

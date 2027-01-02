@@ -1,3 +1,4 @@
+import { OFFICE_NAMES } from '../configs';
 import { Healthcare, Product } from '../models/healthcare.model';
 
 export function isQuote(product: Product): boolean {
@@ -22,6 +23,17 @@ export function formatDuration({ duration }: Healthcare): string {
 /** "Adultes - Enfants" reads as "adultes et enfants" in a sentence. */
 export function formatAudience({ audience }: Healthcare): string {
   return audience.toLowerCase().replace(' - ', ' et ');
+}
+
+/** "60 min, adultes et enfants. 65 € à Saint-Léger-Triey, 70 € à…" */
+export function formatCareFacts(care: Healthcare): string {
+  const prices = Object.entries(care.products).map(([office, product]) =>
+    isQuote(product)
+      ? `${formatPrice(product)}, dans vos locaux`
+      : `${formatPrice(product)} à ${OFFICE_NAMES[office]}`,
+  );
+
+  return `${formatDuration(care)}, ${formatAudience(care)}. ${prices.join(', ')}.`;
 }
 
 /** Lowest price across offices, prefixed with "dès" when prices differ. */

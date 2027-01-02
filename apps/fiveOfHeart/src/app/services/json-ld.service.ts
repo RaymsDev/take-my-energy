@@ -29,15 +29,15 @@ export class JsonLdService {
   setStructuredData(data: object): void {
     const script = this.renderer.createElement('script');
     script.type = JsonLdService.scriptType;
-    script.textContent = JSON.stringify(data, null, 2);
-    this.removeExistingStructuredData(); // Clean existing data to avoid duplication
+    script.textContent = JSON.stringify(data);
+    this.clear(); // Clean existing data to avoid duplication
     this.renderer.appendChild(this.document.head, script);
   }
 
   /**
    * Remove existing JSON-LD scripts
    */
-  private removeExistingStructuredData(): void {
+  clear(): void {
     const existingScripts = this.document.querySelectorAll(
       `script[type="${JsonLdService.scriptType}"]`,
     );
