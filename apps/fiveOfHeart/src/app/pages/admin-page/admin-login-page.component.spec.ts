@@ -5,7 +5,6 @@ import { AdminLoginPageComponent } from './admin-login-page.component';
 
 describe('AdminLoginPageComponent', () => {
   let fixture: ComponentFixture<AdminLoginPageComponent>;
-  let component: AdminLoginPageComponent;
   let authSpy: jasmine.SpyObj<AuthService>;
   let routerSpy: jasmine.SpyObj<Router>;
 
@@ -28,7 +27,6 @@ describe('AdminLoginPageComponent', () => {
     });
 
     fixture = TestBed.createComponent(AdminLoginPageComponent);
-    component = fixture.componentInstance;
   };
 
   it('renders a "Sign in with Google" button', () => {

@@ -5,7 +5,6 @@ import {
   tick,
 } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { CommonModule } from '@angular/common';
 import { Subject, of, throwError } from 'rxjs';
 import { GiftCard } from '@five-of-heart/shared/interfaces';
 import { GiftCardsApiService } from '../../../../services/gift-cards-api.service';

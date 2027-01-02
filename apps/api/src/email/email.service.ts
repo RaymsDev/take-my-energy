@@ -104,7 +104,7 @@ export class EmailService {
       `Sending gift card email to ${to} (service: ${serviceName})`,
     );
 
-    let timeoutId: ReturnType<typeof setTimeout>;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
     const timeout = new Promise<never>((_, reject) => {
       timeoutId = setTimeout(
         () => reject(new Error('Resend API timeout')),
@@ -132,7 +132,7 @@ export class EmailService {
 
       this.logger.log(`Gift card email sent to ${to} (id: ${data?.id})`);
     } finally {
-      clearTimeout(timeoutId!);
+      clearTimeout(timeoutId);
     }
   }
 }
