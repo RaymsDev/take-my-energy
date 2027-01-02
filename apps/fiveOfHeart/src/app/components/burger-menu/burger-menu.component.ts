@@ -32,7 +32,7 @@ export class BurgerMenuComponent implements OnInit {
   constructor(
     private router: Router,
     private destroyRef: DestroyRef,
-    @Inject(PLATFORM_ID) private platformId: Object,
+    @Inject(PLATFORM_ID) private platformId: object,
   ) {}
 
   ngOnInit(): void {

@@ -1,5 +1,9 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  NonNullableFormBuilder,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { CatalogService } from '@five-of-heart/shared/interfaces';
@@ -13,7 +17,7 @@ import { GiftCardsApiService } from '../../../../services/gift-cards-api.service
 })
 export class CreateGiftCardPageComponent implements OnInit {
   private readonly api = inject(GiftCardsApiService);
-  private readonly fb = inject(FormBuilder);
+  private readonly fb = inject(NonNullableFormBuilder);
   private readonly router = inject(Router);
 
   catalog = signal<CatalogService[]>([]);
@@ -49,24 +53,15 @@ export class CreateGiftCardPageComponent implements OnInit {
     this.submitting.set(true);
     this.errorMessage.set(null);
 
-    const value = this.form.value;
-    this.api
-      .createGiftCard({
-        serviceId: value.serviceId!,
-        recipientName: value.recipientName!,
-        recipientEmail: value.recipientEmail!,
-        senderName: value.senderName!,
-        message: value.message ?? undefined,
-      })
-      .subscribe({
-        next: () =>
-          this.router.navigate(['/admin/gift-cards'], {
-            queryParams: { created: 'true' },
-          }),
-        error: () => {
-          this.errorMessage.set('Échec de la création. Veuillez réessayer.');
-          this.submitting.set(false);
-        },
-      });
+    this.api.createGiftCard(this.form.getRawValue()).subscribe({
+      next: () =>
+        this.router.navigate(['/admin/gift-cards'], {
+          queryParams: { created: 'true' },
+        }),
+      error: () => {
+        this.errorMessage.set('Échec de la création. Veuillez réessayer.');
+        this.submitting.set(false);
+      },
+    });
   }
 }

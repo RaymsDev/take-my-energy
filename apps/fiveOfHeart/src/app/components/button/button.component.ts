@@ -7,6 +7,6 @@ import { Component, Input } from '@angular/core';
   imports: [],
 })
 export class ButtonComponent {
-  @Input() label: string = '';
-  @Input() url: string = '';
+  @Input() label = '';
+  @Input() url = '';
 }

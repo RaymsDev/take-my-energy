@@ -10,16 +10,16 @@ import {
 @Injectable()
 export class ScriptLoaderService {
   private renderer: Renderer2;
-  private platformId: Object;
+  private platformId: object;
   constructor(
     rendererFactory: RendererFactory2,
-    @Inject(PLATFORM_ID) platformId: Object,
+    @Inject(PLATFORM_ID) platformId: object,
   ) {
     this.platformId = platformId;
     this.renderer = rendererFactory.createRenderer(null, null);
   }
 
-  loadScript(src: string, defer: boolean = true): void {
+  loadScript(src: string, defer = true): void {
     if (isPlatformBrowser(this.platformId)) {
       const script = this.renderer.createElement('script');
       script.src = src;

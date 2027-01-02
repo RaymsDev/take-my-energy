@@ -1,5 +1,5 @@
 # Stage 1: Build
-FROM node:24.14.1-alpine AS builder
+FROM node:24.24.0-alpine AS builder
 
 ENV NX_DAEMON=false
 
@@ -19,7 +19,7 @@ RUN npx nx build api
 RUN npx nx run api:prune
 
 # Stage 2: Runtime
-FROM node:24.14.1-alpine AS runner
+FROM node:24.24.0-alpine AS runner
 
 ENV NODE_ENV=production
 

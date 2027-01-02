@@ -31,5 +31,8 @@ jobs:
       - name: Run Prettier check
         run: npm run lint:prettier
 
+      - name: Run ESLint
+        run: npm exec nx run-many -- --target=lint
+
       - name: TypeScript type check
         run: npm run lint:ts

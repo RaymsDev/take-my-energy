@@ -4,7 +4,6 @@ import {
   fakeAsync,
   tick,
 } from '@angular/core/testing';
-import { ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Subject, of, throwError } from 'rxjs';
 import { CatalogService, GiftCard } from '@five-of-heart/shared/interfaces';

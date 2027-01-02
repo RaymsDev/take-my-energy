@@ -9,7 +9,7 @@ services:
   # Installs node_modules once into a shared volume, then exits.
   # api and frontend wait for this to complete before starting.
   deps:
-    image: node:24.14.1-alpine
+    image: node:24.24.0-alpine
     working_dir: /app
     volumes:
       - .:/app
@@ -17,7 +17,7 @@ services:
     command: npm ci --no-audit --no-fund
 
   api:
-    image: node:24.14.1-alpine
+    image: node:24.24.0-alpine
     working_dir: /app
     volumes:
       - .:/app
@@ -37,7 +37,7 @@ services:
         condition: service_completed_successfully
 
   frontend:
-    image: node:24.14.1-alpine
+    image: node:24.24.0-alpine
     working_dir: /app
     volumes:
       - .:/app
